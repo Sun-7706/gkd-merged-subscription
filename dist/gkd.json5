@@ -34,15 +34,15 @@
 //   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。
 //   7. 本地覆写层：喜马拉雅、扫描全能王在上游缺失或失效，合并后强制接管同名组。
 //
-// 生成时间：2026-12-01T09:28:50.931Z
+// 生成时间：2026-12-01T09:31:57.265Z
 // 规模：35 个应用 / 846 个规则组 / 1803 条规则
 // ============================================================
 {
  "id": "20261201",
  "name": "GKD 多源合并订阅（开屏广告优先）",
- "version": 3,
+ "version": 4,
  "author": "Sun-7706",
- "updateUrl": "https://cdn.jsdelivr.net/gh/Sun-7706/gkd-merged-subscription@main/dist/gkd.json5",
+ "updateUrl": "https://ghfast.top/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5",
  "globalGroups": [
   {
    "key": 0,
