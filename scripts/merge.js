@@ -56,6 +56,7 @@ const parse = (txt) => Function('return (' + txt + ')')();
         for (const g of (app.groups || [])) {
           const name = (g.name || '').trim() || ('组' + (g.key ?? ''));
           const rules = (Array.isArray(g.rules) ? g.rules : [g.rules]).filter(Boolean);
+          if (!rules.length) continue;
           const cur = rec.groups.get(name);
           const sc = groupScore(g);
           const gmeta = {};
@@ -80,6 +81,7 @@ const parse = (txt) => Function('return (' + txt + ')')();
       for (const g of (o.globalGroups || [])) {
         const name = (g.name || '').trim();
         const rules = (Array.isArray(g.rules) ? g.rules : [g.rules]).filter(Boolean);
+        if (!rules.length) continue;
         const cur = gMap.get(name);
         const gmeta = {};
         for (const k of Object.keys(g)) if (k !== 'rules' && k !== 'key') gmeta[k] = g[k];
@@ -112,10 +114,9 @@ const parse = (txt) => Function('return (' + txt + ')')();
   }
 
   const emit = (map) => {
-    let k = 0;
     const out = [];
     for (const [, ge] of map) {
-      const g = { key: k++, name: ge.meta.name };
+      const g = { key: out.length, name: ge.meta.name };
       for (const key of Object.keys(ge.meta)) if (key !== 'name') g[key] = ge.meta[key];
       g.rules = [...ge.rules.values()].map(r => {
         if (typeof r === 'string') return r;
@@ -123,8 +124,10 @@ const parse = (txt) => Function('return (' + txt + ')')();
         for (const kk of Object.keys(r)) if (!['exampleUrls', 'snapshotUrls', 'excludeSnapshotUrls'].includes(kk)) c[kk] = r[kk];
         return Object.keys(c).length === 1 && c.matches !== undefined ? c.matches : c;
       });
+      if (!g.rules.length) continue;
       out.push(g);
     }
+    out.forEach((g, i) => { g.key = i; });
     return out;
   };
 
@@ -132,7 +135,7 @@ const parse = (txt) => Function('return (' + txt + ')')();
   for (const [id, rec] of appMap) {
     const a = { id, name: rec.meta.name, groups: emit(rec.groups) };
     for (const k of Object.keys(rec.meta)) if (!['name', 'id'].includes(k)) a[k] = rec.meta[k];
-    apps.push(a);
+    if (a.groups.length) apps.push(a);
   }
 
   const d = new Date();
@@ -144,7 +147,7 @@ const parse = (txt) => Function('return (' + txt + ')')();
     apps,
     globalGroups: emit(gMap),
   };
-  const dir = path.join(__dirname, '..', 'dist');
+  const dir = path.resolve(__dirname, '..', 'dist');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'gkd.json5'), JSON.stringify(sub, null, 1));
   const totalRules = apps.reduce((s, a) => s + a.groups.reduce((t, g) => t + g.rules.length, 0), 0);
