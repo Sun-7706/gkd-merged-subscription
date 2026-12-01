@@ -116,8 +116,22 @@ const OVERRIDES = [
           { matches: '[vid="host_splash_skip_layout"] > [clickable=true][visibleToUser=true][width<500 && height<300][(text^="跳过" || desc^="跳过" || text*="跳 过")][vid!="xm_ad_host_count_down_click_lay_no_click_view"][vid!="xm_ad_host_shake_click_view"]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
           // 穿山甲 SDK 跳过按钮
           { matches: '[vid="tt_splash_skip_btn"][visibleToUser=true]' },
-          // 兜底：短文本跳过按钮
-          { matches: '[text^="跳过"][text.length<=8][width<300 && height<200][visibleToUser=true]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
+          // 兜底：短文本跳过按钮（含"跳过广告"这类 4 字以上文案）
+          { matches: '[text^="跳过"][text.length<=10][width<400 && height<200][visibleToUser=true]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
+          { matches: '[text="跳过广告"][visibleToUser=true]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
+        ],
+      },
+      {
+        // 冷启动 2~3 秒后才弹出的全屏开屏（外部投放，底部带"转动手机 跳转详情页"），
+        // 跳过按钮文案是"跳过广告"而非"跳过"，所在 activity 不固定，故不做 activityIds 限定
+        name: '开屏广告-延迟兜底',
+        matchTime: 20000,
+        actionMaximum: 2,
+        resetMatch: 'app',
+        actionCd: 300,
+        rules: [
+          '[text="跳过广告"][visibleToUser=true]',
+          '[text^="跳过"][text.length<=10][width<400 && height<200][visibleToUser=true]',
         ],
       },
       {
