@@ -5,31 +5,186 @@ const path = require('path');
 const SRC = [
   {
     key: 'linarm',
-    label: 'Lin-arm/GKD_subscription',
+    label: 'Lin-arm/GKD_subscription（★7830）',
     repo: 'https://github.com/Lin-arm/GKD_subscription',
     role: '主力（社区续更，每日发布，规则字段最规范）',
     url: 'https://cdn.jsdelivr.net/gh/Lin-arm/GKD_subscription@main/dist/gkd.json5',
   },
   {
     key: 's362',
-    label: '362115815/GKD_subscription',
+    label: '362115815/GKD_subscription（AIsouler 续更，v407）',
     repo: 'https://github.com/362115815/GKD_subscription',
-    role: '主力（AIsouler 规则续更版，886 个应用，低误触低消耗）',
+    role: '主力（AIsouler 规则最新续更版，886 应用，低误触低消耗）',
     url: 'https://cdn.jsdelivr.net/gh/362115815/GKD_subscription@main/dist/AIsouler_gkd.json5',
   },
   {
-    key: 'dearded',
-    label: 'Dear-Ded/gkd-subscription 清净订阅',
-    repo: 'https://github.com/Dear-Ded/gkd-subscription',
-    role: '补充（开屏覆盖最全，喜马拉雅等做自有精修覆写）',
-    url: 'https://cdn.jsdelivr.net/gh/Dear-Ded/gkd-subscription@main/dist/gkd.json5',
+    key: 'aoguai',
+    label: 'aoguai/subscription（★1177）',
+    repo: 'https://github.com/aoguai/subscription',
+    role: '主力（官方订阅归档后的活跃维护版，610 应用）',
+    url: 'https://cdn.jsdelivr.net/gh/aoguai/subscription@main/dist/gkd.json5',
+  },
+  {
+    key: 'ganlinte',
+    label: 'ganlinte/GKD-subscription（★944）',
+    repo: 'https://github.com/ganlinte/GKD-subscription',
+    role: '补充（个人维护精选版，610 应用）',
+    url: 'https://cdn.jsdelivr.net/gh/ganlinte/GKD-subscription@main/dist/ganlin_gkd.json5',
+  },
+  {
+    key: 'meng',
+    label: 'MengNianxiaoyao/gkd-subscription（★501）',
+    repo: 'https://github.com/MengNianxiaoyao/gkd-subscription',
+    role: '补充（补闲鱼、喜马拉雅等）',
+    url: 'https://cdn.jsdelivr.net/gh/MengNianxiaoyao/gkd-subscription@main/dist/gkd.json5',
   },
   {
     key: 'oklazeno',
-    label: 'oklazeno/gkd-subscription',
+    label: 'oklazeno/gkd-subscription（★36）',
     repo: 'https://github.com/oklazeno/gkd-subscription',
-    role: '补充（社区整合版，补小众应用开屏）',
+    role: '补充（社区整合版，1036 应用，覆盖面最广）',
     url: 'https://cdn.jsdelivr.net/gh/oklazeno/gkd-subscription@main/gkd.json5',
+  },
+  {
+    key: 'aisouler_self',
+    label: 'AIsouler/gkd-subscription（★35 自用版）',
+    repo: 'https://github.com/AIsouler/gkd-subscription',
+    role: '补充（作者自用精简版，76 应用）',
+    url: 'https://cdn.jsdelivr.net/gh/AIsouler/gkd-subscription@main/dist/gkd.json5',
+  },
+  {
+    key: 'jiuqianyuan',
+    label: 'jiuqianyuan/GKD_subscription（★22）',
+    repo: 'https://github.com/jiuqianyuan/GKD_subscription',
+    role: '补充（776 应用）',
+    url: 'https://cdn.jsdelivr.net/gh/jiuqianyuan/GKD_subscription@main/dist/gkd.json5',
+  },
+  {
+    key: 'dearded',
+    label: 'Dear-Ded/gkd-subscription（★11）',
+    repo: 'https://github.com/Dear-Ded/gkd-subscription',
+    role: '补充（开屏覆盖最全，喜马拉雅等有自有精修覆写）',
+    url: 'https://cdn.jsdelivr.net/gh/Dear-Ded/gkd-subscription@main/dist/gkd.json5',
+  },
+  {
+    key: 'aisouler_main',
+    label: 'AIsouler/GKD_subscription（★12194，已归档）',
+    repo: 'https://github.com/AIsouler/GKD_subscription',
+    role: '兜底（历史底座 v406，内容已被 362115815 v407 覆盖）',
+    url: 'https://cdn.jsdelivr.net/gh/AIsouler/GKD_subscription@main/dist/AIsouler_gkd.json5',
+  },
+  {
+    key: 'official',
+    label: 'gkd-kit/subscription（★2932，官方已归档）',
+    repo: 'https://github.com/gkd-kit/subscription',
+    role: '兜底（官方原版 v185，与 aoguai 内容一致）',
+    url: 'https://cdn.jsdelivr.net/gh/gkd-kit/subscription@main/dist/gkd.json5',
+  },
+];
+
+// ===== 常用应用白名单：只保留高频 App 的规则，其余忽略（靠全局组兜底），以降低体积与误触 =====
+const KEEP_APPS = [
+  // 核心目标
+  'com.jingdong.app.mall', 'com.xunmeng.pinduoduo', 'com.taobao.taobao', 'com.taobao.idlefish',
+  'com.netease.cloudmusic', 'com.ximalaya.ting.android', 'com.phoenix.read', 'com.intsig.camscanner',
+  'com.eg.android.AlipayGphone', 'com.wuba.zhuanzhuan', 'com.baidu.netdisk', 'com.autonavi.minimap',
+  // 高频补充
+  'com.tencent.mm', 'com.tencent.mobileqq', 'com.ss.android.ugc.aweme', 'com.ss.android.ugc.live',
+  'com.xingin.xhs', 'com.sina.weibo', 'tv.danmaku.bili', 'com.kuaishou.nebula', 'com.smile.gifmaker',
+  'com.sankuai.meituan', 'me.ele', 'com.dianping.v1', 'com.MobileTicket', 'com.zhihu.android',
+  'com.dragon.read', 'com.tencent.qqlive', 'com.qiyi.video', 'com.youku.phone',
+  'com.achievo.vipshop', 'com.shizhuang.duapp', 'com.taobao.trip', 'com.baidu.BaiduMap',
+  'com.sdu.didi.psnger', 'com.alibaba.android.rimet', 'com.ss.android.lark',
+];
+
+// ===== 本地覆写层：上游缺失或失效的重点应用（喜马拉雅 / 扫描全能王） =====
+// 在上述来源合并完成后强制应用，保证每日构建时不被上游版本回退
+const OVERRIDES = [
+  {
+    appId: 'com.ximalaya.ting.android',
+    appName: '喜马拉雅',
+    groups: [
+      {
+        name: '开屏广告',
+        activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'],
+        matchTime: 15000,
+        actionMaximum: 2,
+        resetMatch: 'app',
+        rules: [
+          // 倒计时区域的可点击热区：上游只点不可点击的 xm_ad_host_count_down_text，实际点不动
+          { matches: '[vid="xm_ad_host_count_down_click_lay"][clickable=true][visibleToUser=true]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
+          { matches: '[vid="host_splash_skip_layout"] > [clickable=true][visibleToUser=true][width<500 && height<300][(text^="跳过" || desc^="跳过" || text*="跳 过")][vid!="xm_ad_host_count_down_click_lay_no_click_view"][vid!="xm_ad_host_shake_click_view"]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
+          // 穿山甲 SDK 跳过按钮
+          { matches: '[vid="tt_splash_skip_btn"][visibleToUser=true]' },
+          // 兜底：短文本跳过按钮
+          { matches: '[text^="跳过"][text.length<=8][width<300 && height<200][visibleToUser=true]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
+        ],
+      },
+      {
+        name: '全屏广告-开屏弹窗页',
+        activityIds: ['.host.activity.SplashAdActivity'],
+        matchTime: 10000,
+        actionMaximum: 2,
+        rules: [
+          { matches: '[vid="main_iv_dislike"][visibleToUser=true]' },
+          { matches: '[vid="main_iv_close"][visibleToUser=true]' },
+        ],
+      },
+      {
+        name: '全屏广告-免流提示',
+        activityIds: ['.host.activity.MainActivity'],
+        matchTime: 10000,
+        actionMaximum: 1,
+        rules: ['[vid="host_iv_close"][visibleToUser=true]'],
+      },
+      {
+        name: '全屏广告-弹窗广告',
+        activityIds: ['.host.activity.MainActivity'],
+        matchTime: 8000,
+        actionMaximum: 1,
+        rules: [
+          { matches: '[!(text="定时")] + [vid="main_iv_close"][visibleToUser=true]' },
+          { matches: '@[vid="host_close_firework"] +2 [vid="host_firework_ad_tag"]' },
+        ],
+      },
+    ],
+  },
+  {
+    appId: 'com.intsig.camscanner',
+    appName: '扫描全能王',
+    groups: [
+      {
+        // 开屏广告不是独立启动页，是 MainActivity 里延迟渲染，所以把匹配窗口拉到 20 秒
+        name: '开屏广告-延迟弹出',
+        activityIds: ['com.intsig.camscanner.mainmenu.mainactivity.MainActivity'],
+        matchTime: 20000,
+        actionMaximum: 1,
+        resetMatch: 'app',
+        rules: [
+          { matches: '[id="com.intsig.camscanner:id/tv_skip_ad"][visibleToUser=true]' },
+          { matches: '[vid="tv_skip_ad"][visibleToUser=true]' },
+          { matches: '[text^="跳过"][text.length<=8][width<400 && height<200][visibleToUser=true]', activityIds: ['com.intsig.camscanner.mainmenu.mainactivity.MainActivity'] },
+        ],
+      },
+      {
+        // 穿山甲插屏在主界面随时弹出，尺寸与文本双重约束避免误触
+        name: '开屏广告-插屏兜底',
+        matchTime: 20000,
+        actionMaximum: 2,
+        resetMatch: 'app',
+        rules: ['[text*="跳过"][text.length<=6][width<400 && height<200][visibleToUser=true]'],
+      },
+      {
+        name: '全屏广告-开屏vip提示',
+        activityIds: ['com.intsig.camscanner.guide.guidevideo.GuideVideoActivity'],
+        matchTime: 15000,
+        actionMaximum: 1,
+        rules: [
+          { matches: '[id="com.intsig.camscanner:id/tv_drop_cnl_close_new"]' },
+          { matches: '[vid="tv_drop_cnl_close_new"]' },
+        ],
+      },
+    ],
   },
 ];
 
@@ -45,6 +200,13 @@ const fpRule = (r) => {
   return 'O' + strip(c);
 };
 const actsOf = (r) => typeof r === 'string' ? [] : (Array.isArray(r.activityIds) ? r.activityIds : (r.activityIds ? [r.activityIds] : []));
+// 提取选择器里的属性值（vid/id/text/desc），去掉包名前缀后归一，用于识别"同一个按钮的不同写法"
+const attrsOf = (r) => {
+  const m = typeof r === 'string' ? r : (r.matches || r.anyMatches || '');
+  const s = Array.isArray(m) ? m.join('') : String(m);
+  const vals = (s.match(/"[^"]*"/g) || []).map(v => v.slice(1, -1).split(':').pop()).filter(Boolean).sort();
+  return vals.join('§');
+};
 const hasProof = (r) => typeof r === 'object' && !!(r.exampleUrls || r.snapshotUrls);
 
 function groupScore(g) {
@@ -68,7 +230,7 @@ function nextVersion() {
 (async () => {
   const appMap = new Map();
   const gGlobal = new Map();
-  const stats = { 收录: {}, 替换: 0, 补充规则: 0, 去重: 0, preKeys改写: 0, preKeys丢弃: 0 };
+  const stats = { 收录: {}, 替换: 0, 补充规则: 0, 去重: 0, 跨组去重: 0, 跨组去重组: 0, 整组去重: 0, preKeys改写: 0, preKeys丢弃: 0, 覆写: 0 };
 
   for (const s of SRC) {
     let o;
@@ -113,13 +275,17 @@ function nextVersion() {
           for (const it of cur.rules) actsOf(it.rule).forEach(a => seen.add(a));
           if (cur.meta.activityIds) [].concat(cur.meta.activityIds).forEach(a => seen.add(a));
           const seenFp = new Set(cur.rules.map(it => fpRule(it.rule)));
+          const seenAttr = new Set(cur.rules.map(it => attrsOf(it.rule)).filter(Boolean));
           for (const raw of rules) {
             const fpr = fpRule(raw);
             if (seenFp.has(fpr)) { stats.去重++; continue; }
+            const at = attrsOf(raw);
+            if (at && seenAttr.has(at)) { stats.去重++; continue; }
             const acts = actsOf(raw);
-            if (acts.length && acts.every(a => seen.has(a))) { stats.去重++; continue; }
+            if (acts.length && acts.every(a => seen.has(a)) && seenAttr.size > 0 && at && [...seenAttr].some(x => x.includes(at) || at.includes(x))) { stats.去重++; continue; }
             cur.rules.push({ rule: typeof raw === 'string' ? raw : { ...raw }, origin: s.key, oldKey: typeof raw === 'object' ? raw.key : undefined });
             seenFp.add(fpr);
+            if (at) seenAttr.add(at);
             stats.补充规则++;
           }
         }
@@ -137,6 +303,65 @@ function nextVersion() {
         rules: rules.map(r => ({ rule: typeof r === 'string' ? r : { ...r }, origin: s.key, oldKey: typeof r === 'object' ? r.key : undefined })),
         origin: s.key,
       });
+    }
+  }
+
+  // ---- 应用本地覆写层：覆写组直接接管同名组，优先级最高 ----
+  for (const ov of OVERRIDES) {
+    let rec = appMap.get(ov.appId);
+    if (!rec) {
+      rec = { meta: { id: ov.appId, name: ov.appName }, groups: new Map() };
+      appMap.set(ov.appId, rec);
+    }
+    for (const g of ov.groups) {
+      const gmeta = { name: g.name };
+      for (const k of Object.keys(g)) if (k !== 'rules' && k !== 'name') gmeta[k] = g[k];
+      const rules = (Array.isArray(g.rules) ? g.rules : [g.rules]).filter(Boolean)
+        .map(r => ({ rule: typeof r === 'string' ? r : { ...r }, origin: 'override', oldKey: typeof r === 'object' ? r.key : undefined }));
+      rec.groups.set(g.name, { meta: gmeta, rules, score: 1e6, origin: 'override' });
+      stats.覆写 += 1;
+    }
+  }
+
+  // ---- 跨组重复规则清理：同一应用内，有效 activityIds + matches 完全相同的规则只保留首条 ----
+  for (const [, rec] of appMap) {
+    const seen = new Set();
+    for (const [name, ge] of [...rec.groups]) {
+      const gActs = ge.meta.activityIds ? JSON.stringify([].concat(ge.meta.activityIds).sort()) : '[]';
+      ge.rules = ge.rules.filter(it => {
+        const acts = actsOf(it.rule).length ? JSON.stringify(actsOf(it.rule).slice().sort()) : gActs;
+        const at = attrsOf(it.rule);
+        const m = typeof it.rule === 'string' ? it.rule : (it.rule.matches || it.rule.anyMatches || '');
+        const key = acts + '|' + (at || (Array.isArray(m) ? m.join('') : String(m)));
+        if (seen.has(key)) { stats.跨组去重++; return false; }
+        seen.add(key);
+        return true;
+      });
+      if (!ge.rules.length) { rec.groups.delete(name); stats.跨组去重组++; }
+    }
+    // 整组指纹去重：名称不同但规则内容等价的组，只保留排在前面（高优先级）的那一组
+    const seenGrp = new Map();
+    for (const [name, ge] of rec.groups) {
+      const fp = ge.rules.map(it => attrsOf(it.rule) || (typeof it.rule === 'string' ? it.rule : JSON.stringify(it.rule.matches || '')).slice(0, 200)).filter(Boolean).sort().join('||');
+      if (!fp) continue;
+      if (seenGrp.has(fp)) { rec.groups.delete(name); stats.整组去重++; }
+      else seenGrp.set(fp, name);
+    }
+    // 同义组名去重：如"弹窗广告"与"全屏广告-弹窗广告"，保留规则更全的一组
+    const normName = n => String(n).replace(/^[^-]{2,8}-/, '').replace(/\[[^\]]*\]/g, '').replace(/[（(][^)）]*[)）]/g, '').replace(/\s/g, '').trim();
+    const seenByName = new Map();
+    for (const [name, ge] of rec.groups) {
+      const nn = normName(name);
+      if (!nn) continue;
+      const prev = seenByName.get(nn);
+      if (!prev) { seenByName.set(nn, name); continue; }
+      const pg = rec.groups.get(prev);
+      if (ge.origin === 'override') { rec.groups.delete(prev); seenByName.set(nn, name); stats.整组去重++; continue; }
+      if (pg && pg.origin === 'override') { rec.groups.delete(name); stats.整组去重++; continue; }
+      const curCnt = ge.rules.length, prevCnt = pg.rules.length;
+      if (curCnt > prevCnt) { rec.groups.delete(prev); seenByName.set(nn, name); }
+      else rec.groups.delete(name);
+      stats.整组去重++;
     }
   }
 
@@ -177,6 +402,7 @@ function nextVersion() {
 
   const apps = [];
   for (const [id, rec] of appMap) {
+    if (!KEEP_APPS.includes(id)) continue;
     const groups = [];
     let gi = 0;
     for (const [, ge] of rec.groups) {
@@ -215,6 +441,8 @@ function nextVersion() {
     '//   3. 重分配后同步改写所有 preKeys 引用；引用已失效的项被剔除，空数组则删除该字段。',
     '//   4. 规则指纹去重（忽略 key / preKeys / 快照字段），跨源完全重复的规则被合并。',
     '//   5. 全局规则组只保留一套，按来源优先级取首次出现的版本，不叠加过宽的 matches。',
+    '//   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。',
+    '//   7. 本地覆写层：喜马拉雅、扫描全能王在上游缺失或失效，合并后强制接管同名组。',
     '//',
     `// 生成时间：${new Date().toISOString()}`,
     `// 规模：${apps.length} 个应用 / ${totalGroups} 个规则组 / ${totalRules} 条规则`,
