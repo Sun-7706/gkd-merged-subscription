@@ -97,7 +97,8 @@ const KEEP_APPS = [
   'com.sdu.didi.psnger', 'com.alibaba.android.rimet', 'com.ss.android.lark',
 ];
 
-// ===== 本地覆写层单独成文件（scripts/overrides.js），改覆写不会动到合并主逻辑 =====
+// ===== 本地覆写层：上游缺失或失效的重点应用（喜马拉雅 / 扫描全能王） =====
+// 在上述来源合并完成后强制应用，保证每日构建时不被上游版本回退
 const OVERRIDES = require('./overrides');
 
 const strip = (r) => {
@@ -112,12 +113,14 @@ const fpRule = (r) => {
   return 'O' + strip(c);
 };
 const actsOf = (r) => typeof r === 'string' ? [] : (Array.isArray(r.activityIds) ? r.activityIds : (r.activityIds ? [r.activityIds] : []));
-// 归一选择器属性用于判重：保留属性名（text 与 desc 是不同判定路径，不能互删），
-// 而 vid 与"包名:id/xxx"指向同一控件，值去包名前缀后视为相同
+// 提取选择器里的属性值（vid/id/text/desc），去掉包名前缀后归一，用于识别"同一个按钮的不同写法"
 const attrsOf = (r) => {
   const m = typeof r === 'string' ? r : (r.matches || r.anyMatches || '');
   const s = Array.isArray(m) ? m.join('') : String(m);
+  // 以 @ 开头的是"点击父节点"规则，与"点击自身"不是同一动作，不参与彼此的判重
   const head = s.trimStart().charAt(0) === '@' ? 'P@' : '';
+  // 保留属性名：text 与 desc 是不同的判定路径，不能互相判重；
+  // 而 vid 与 "包名:id/xxx" 指向同一控件，值去掉包名前缀后视为相同
   const re = /(text|desc|vid|id)(\*=|^=|!=|=)"([^"]*)"/g;
   const parts = [];
   let mm;
@@ -243,7 +246,7 @@ function nextVersion() {
     }
   }
 
-  // ---- 跨组重复规则清理：同一应用内，有效 activityIds + 选择器属性完全相同的规则只保留首条 ----
+  // ---- 跨组重复规则清理：同一应用内，有效 activityIds + matches 完全相同的规则只保留首条 ----
   for (const [, rec] of appMap) {
     const seen = new Set();
     for (const [name, ge] of [...rec.groups]) {
@@ -320,6 +323,23 @@ function nextVersion() {
     return g;
   };
 
+  // ---- 组名去屏蔽 ----
+  // 上游全局组「开屏广告-全局」带 disableIfAppGroupMatch: "开屏广告"：
+  // 只要应用内存在名称含「开屏广告」的组，该全局组就对该应用彻底失效。
+  // 而各上游源的 app 级开屏组名恰好就是「开屏广告」，等于把最成熟的互动广告兜底规则关掉了。
+  // 统一改名，让全局组重新生效。
+  for (const [, rec] of appMap) {
+    for (const [name, ge] of [...rec.groups]) {
+      if (name.includes('开屏广告')) {
+        const nn = name.replace(/开屏广告/g, '启动页-跳过');
+        rec.groups.delete(name);
+        if (rec.groups.has(nn)) { stats.跨组去重++; continue; }
+        ge.meta.name = nn;
+        rec.groups.set(nn, ge);
+      }
+    }
+  }
+
   const apps = [];
   for (const [id, rec] of appMap) {
     if (!KEEP_APPS.includes(id)) continue;
@@ -345,6 +365,18 @@ function nextVersion() {
   }
   gg.forEach((g, i) => { g.key = i; });
 
+  // ---- 全局兜底组加固 ----
+  // 上游「开屏广告-全局」的 matchTime 只有 10 秒、actionMaximum 只有 2，
+  // 实测开屏常在启动 2~3 秒后才渲染，两次无效点击就会耗尽次数，导致"广告出来了但不动"。
+  for (const g of gg) {
+    if (/^开屏广告/.test(g.name || '')) {
+      g.matchTime = 25000;
+      g.actionMaximum = 4;
+      if (g.forcedTime) g.forcedTime = 20000;
+      if (g.priorityTime) g.priorityTime = 20000;
+    }
+  }
+
   const ver = nextVersion();
   const totalGroups = apps.reduce((s, a) => s + a.groups.length, 0);
   const totalRules = apps.reduce((s, a) => s + a.groups.reduce((t, g) => t + g.rules.length, 0), 0);
@@ -362,7 +394,7 @@ function nextVersion() {
     '//   4. 规则指纹去重（忽略 key / preKeys / 快照字段），跨源完全重复的规则被合并。',
     '//   5. 全局规则组只保留一套，按来源优先级取首次出现的版本，不叠加过宽的 matches。',
     '//   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。',
-    '//   7. 本地覆写层单独维护在 scripts/overrides.js：喜马拉雅、扫描全能王强制接管同名组。',
+    '//   7. 应用内不再出现"开屏广告"字样组名，避免 disableIfAppGroupMatch 关闭全局兜底规则。',
     '//',
     `// 生成时间：${new Date().toISOString()}`,
     `// 规模：${apps.length} 个应用 / ${totalGroups} 个规则组 / ${totalRules} 条规则`,
