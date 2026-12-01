@@ -32,15 +32,15 @@
 //   4. 规则指纹去重（忽略 key / preKeys / 快照字段），跨源完全重复的规则被合并。
 //   5. 全局规则组只保留一套，按来源优先级取首次出现的版本，不叠加过宽的 matches。
 //   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。
-//   7. 本地覆写层单独维护在 scripts/overrides.js：喜马拉雅、扫描全能王强制接管同名组。
+//   7. 应用内不再出现"开屏广告"字样组名，避免 disableIfAppGroupMatch 关闭全局兜底规则。
 //
-// 生成时间：2026-12-01T09:52:33.338Z
+// 生成时间：2026-12-01T10:12:17.838Z
 // 规模：35 个应用 / 844 个规则组 / 1826 条规则
 // ============================================================
 {
  "id": "20261201",
  "name": "GKD 多源合并订阅（开屏广告优先）",
- "version": 7,
+ "version": 8,
  "author": "Sun-7706",
  "updateUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5",
  "globalGroups": [
@@ -50,13 +50,13 @@
    "desc": "关闭打开应用时的开屏广告",
    "order": -10,
    "fastQuery": true,
-   "matchTime": 10000,
-   "actionMaximum": 2,
+   "matchTime": 25000,
+   "actionMaximum": 4,
    "resetMatch": "app",
-   "forcedTime": 10000,
+   "forcedTime": 20000,
    "actionCdKey": 0,
    "actionMaximumKey": 0,
-   "priorityTime": 10000,
+   "priorityTime": 20000,
    "disableIfAppGroupMatch": "开屏广告",
    "apps": [
     {
@@ -4663,8 +4663,8 @@
    "key": 3,
    "name": "开屏广告",
    "order": -1,
-   "actionMaximum": 2,
-   "matchTime": 10000,
+   "actionMaximum": 4,
+   "matchTime": 25000,
    "resetMatch": "app",
    "actionCdKey": 0,
    "actionMaximumKey": 0,
@@ -5840,9 +5840,9 @@
    "disableIfAppGroupMatch": "开屏广告",
    "order": -10,
    "fastQuery": true,
-   "matchTime": 5000,
-   "priorityTime": 5000,
-   "actionMaximum": 1,
+   "matchTime": 25000,
+   "priorityTime": 20000,
+   "actionMaximum": 4,
    "resetMatch": "app",
    "actionMaximumKey": 0,
    "apps": [
@@ -8358,31 +8358,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "scopeKeys": [
-      13
-     ],
-     "actionMaximumKey": 0,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "TextView[text^=\"跳过\"][text.length<=10][!(vid=\"title\")]",
-       "excludeActivityIds": [
-        ".activity.ChatActivity",
-        ".search.activity.UniteSearchActivity"
-       ],
-       "excludeMatches": "[vid=\"root\"]"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "局部广告",
      "desc": "关闭各页面局部广告，包括消息、聊天、联系人、好友动态等页面",
      "enable": false,
@@ -8448,7 +8423,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "分段广告",
      "desc": "①点击[广告] ②点击[关闭这条] ③点击[直接关闭]",
      "fastQuery": true,
@@ -8507,7 +8482,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "功能类-设备登录授权",
      "desc": "自动点击登录(登录 <设备> QQ)",
      "matchRoot": true,
@@ -8532,7 +8507,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "功能类-自动[勾选]同意协议",
      "desc": "✅已阅读并同意服务协议和隐私政策",
      "rules": [
@@ -8545,7 +8520,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "功能类-自动[勾选]原图",
      "desc": "发送图片时自动勾选原图，可手动取消勾选",
      "actionMaximum": 1,
@@ -8562,7 +8537,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "功能类-自动点击查看原图",
      "desc": "查看图片时自动点击原图",
      "rules": [
@@ -8577,29 +8552,7 @@
      ]
     },
     {
-     "key": 7,
-     "name": "开屏广告-QQ小程序开屏广告",
-     "desc": "点击右下角跳过",
-     "fastQuery": true,
-     "actionMaximum": 1,
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": [
-        "[text=\"广告\"][visibleToUser=true]",
-        "[text=\"跳过\"][visibleToUser=true]"
-       ],
-       "activityIds": [
-        ".mini.appbrand.ui.AppBrandUI",
-        ".activity.miniaio.MiniChatActivity"
-       ]
-      }
-     ]
-    },
-    {
-     "key": 8,
+     "key": 6,
      "name": "更新提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -8648,7 +8601,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 7,
      "name": "更新提示-消息页面-顶部",
      "enable": false,
      "rules": [
@@ -8675,7 +8628,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 8,
      "name": "局部广告-聊天页面广告",
      "rules": [
       {
@@ -8686,7 +8639,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 9,
      "name": "局部广告-可能想认识的人",
      "desc": "点击x掉",
      "rules": [
@@ -8699,7 +8652,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 10,
      "name": "功能类-自动领取群聊红包",
      "desc": "自己发的红包、专属红包、口令红包、私聊红包不领",
      "rules": [
@@ -8736,7 +8689,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 11,
      "name": "功能类-申请入群后自动点击右上角关闭",
      "actionMaximum": 1,
      "rules": [
@@ -8751,7 +8704,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 12,
      "name": "功能类-授权登录时关闭获取QQ好友关系",
      "rules": [
       {
@@ -8762,7 +8715,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 13,
      "name": "其他-联系人页面-顶部可能认识的人推荐",
      "desc": "点击关闭",
      "rules": [
@@ -8774,7 +8727,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 14,
      "name": "功能类-自动解锁 Windows QQ",
      "fastQuery": true,
      "matchTime": 10000,
@@ -8788,7 +8741,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 15,
      "name": "功能类-关闭体验模式提醒",
      "desc": "点击[我知道了]",
      "rules": [
@@ -8803,7 +8756,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 16,
      "name": "功能类-自动跳转第三方应用",
      "desc": "点击[允许]",
      "rules": [
@@ -8821,7 +8774,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 17,
      "name": "功能类-不看或隐藏[官方Qzone]的动态",
      "desc": "点击动态右上角三个点-不看此条动态-确定",
      "rules": [
@@ -8860,7 +8813,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 18,
      "name": "分段广告-QQ空间空友爱看",
      "desc": "①点击右侧折叠 ②[不感兴趣/关闭推荐] ③选择原因 ④点击[提交]",
      "fastQuery": true,
@@ -8918,7 +8871,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 19,
      "name": "功能类-App申请信息/登录授权",
      "desc": "App申请使用qq登录/用户信息",
      "matchRoot": true,
@@ -8944,7 +8897,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 20,
      "name": "功能类-登录授权",
      "desc": "自动点击登录",
      "rules": [
@@ -8965,7 +8918,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 21,
      "name": "消息页面-顶部广告",
      "enable": false,
      "desc": "规则误触,待修复,需要快照准确定位",
@@ -8986,7 +8939,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 22,
      "name": "分段广告-好友动态-广告卡片",
      "enable": false,
      "rules": [
@@ -9031,7 +8984,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 23,
      "name": "频道页面广告",
      "enable": false,
      "rules": [
@@ -9051,7 +9004,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 24,
      "name": "顶部SVIP广告",
      "enable": false,
      "desc": "消息界面-搜索框和消息记录之间的广告卡片,点击关闭右侧x",
@@ -9068,7 +9021,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 25,
      "name": "好友热播",
      "enable": false,
      "desc": "好友动态中的好友热播，自动选择“减少好友热播” - 默认关闭",
@@ -9088,7 +9041,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 26,
      "name": "扫一扫-登录确认",
      "desc": "自动点击登录。包括 PC 登录确认、QQ 互联登录确认。",
      "quickFind": true,
@@ -9112,7 +9065,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 27,
      "name": "消息页面顶部-无法接收新消息通知",
      "enable": false,
      "desc": "消息界面-搜索框和消息记录之间的通知卡片,点击关闭右侧x",
@@ -9123,7 +9076,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 28,
      "name": "我的等级-浮窗广告",
      "activityIds": "com.tencent.mobileqq.activity.QQBrowserActivity",
      "snapshotUrls": "https://i.gkd.li/import/12914734",
@@ -9133,7 +9086,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 29,
      "name": "QQ小世界评论区广告",
      "enable": false,
      "desc": "点击广告-弹出原因框-关闭此条广告",
@@ -9156,7 +9109,7 @@
      ]
     },
     {
-     "key": 32,
+     "key": 30,
      "name": "好友动态-为你推荐",
      "enable": false,
      "quickFind": true,
@@ -9179,7 +9132,7 @@
      ]
     },
     {
-     "key": 33,
+     "key": 31,
      "name": "内测邀请弹窗",
      "enable": false,
      "quickFind": true,
@@ -9192,7 +9145,7 @@
      ]
     },
     {
-     "key": 34,
+     "key": 32,
      "name": "首页广告弹窗",
      "enable": false,
      "rules": [
@@ -9204,7 +9157,7 @@
      ]
     },
     {
-     "key": 35,
+     "key": 33,
      "name": "功能类-自动查看原图",
      "desc": "浏览图片时自动切换至原图模式",
      "enable": false,
@@ -9233,7 +9186,7 @@
      ]
     },
     {
-     "key": 36,
+     "key": 34,
      "name": "分段广告-广告卡片菜单",
      "desc": "通过广告卡片菜单关闭好友动态、小世界评论区和钱包场景中的广告",
      "enable": false,
@@ -9269,7 +9222,7 @@
      ]
     },
     {
-     "key": 37,
+     "key": 35,
      "name": "全屏广告-弹窗广告",
      "desc": "关闭各种场景下的全屏弹窗广告，包括频道页面、钱包页面、黄钻页面等",
      "enable": false,
@@ -9327,7 +9280,7 @@
      ]
     },
     {
-     "key": 38,
+     "key": 36,
      "name": "分段广告-动态页[好友热播/为你推荐]",
      "desc": "点击并关闭好友热播和推荐内容",
      "enable": false,
@@ -9351,7 +9304,7 @@
      ]
     },
     {
-     "key": 39,
+     "key": 37,
      "name": "通知提示",
      "desc": "关闭消息推送开启提示",
      "enable": false,
@@ -9367,7 +9320,7 @@
      ]
     },
     {
-     "key": 40,
+     "key": 38,
      "name": "功能类-自动授权",
      "desc": "自动点击登录。包括 PC 登录确认、QQ 互联登录确认。",
      "enable": false,
@@ -9413,7 +9366,7 @@
      ]
     },
     {
-     "key": 41,
+     "key": 39,
      "name": "分段广告-天气页卡片广告",
      "desc": "点击关闭-点击关闭此条广告",
      "rules": [
@@ -9453,7 +9406,7 @@
      ]
     },
     {
-     "key": 42,
+     "key": 40,
      "name": "全屏广告-个人主页广告",
      "desc": "点击关闭",
      "enable": false,
@@ -9475,7 +9428,7 @@
      ]
     },
     {
-     "key": 43,
+     "key": 41,
      "name": "分段广告-好友动态广告卡片",
      "desc": "关闭好友动态中的广告卡片",
      "enable": false,
@@ -9511,7 +9464,7 @@
      ]
     },
     {
-     "key": 44,
+     "key": 42,
      "name": "分段广告-钱包页卡片广告",
      "rules": [
       {
@@ -9530,7 +9483,7 @@
      ]
     },
     {
-     "key": 45,
+     "key": 43,
      "name": "分段广告-空友爱看内的广告",
      "desc": "点击[广告],点击[关闭这条],点击[直接关闭]",
      "enable": false,
@@ -9558,7 +9511,7 @@
      ]
     },
     {
-     "key": 46,
+     "key": 44,
      "name": "功能类-自动领红包",
      "fastQuery": true,
      "rules": [
@@ -9581,7 +9534,7 @@
      ]
     },
     {
-     "key": 47,
+     "key": 45,
      "name": "局部广告-消息页面顶部横幅广告",
      "desc": "点击关闭",
      "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
@@ -9597,7 +9550,7 @@
      ]
     },
     {
-     "key": 48,
+     "key": 46,
      "name": "分段广告-好友动态-卡片广告",
      "rules": [
       {
@@ -9612,7 +9565,7 @@
      ]
     },
     {
-     "key": 49,
+     "key": 47,
      "name": "功能类-扫一扫登录确认",
      "desc": "自动点击登录。包括 PC 登录确认、QQ 互联登录确认。",
      "fastQuery": true,
@@ -9643,7 +9596,7 @@
      ]
     },
     {
-     "key": 50,
+     "key": 48,
      "name": "全屏广告-首页弹窗广告",
      "activityIds": "com.tencent.mobileqq.activity.QPublicTransFragmentActivity",
      "rules": [
@@ -9654,7 +9607,7 @@
      ]
     },
     {
-     "key": 51,
+     "key": 49,
      "name": "全屏广告-新春回馈礼弹窗",
      "desc": "点击关闭",
      "rules": [
@@ -9667,7 +9620,7 @@
      ]
     },
     {
-     "key": 52,
+     "key": 50,
      "name": "全屏广告-腾讯文档页面-\"使用App\"弹窗",
      "desc": "点击关闭",
      "rules": [
@@ -9679,7 +9632,7 @@
      ]
     },
     {
-     "key": 53,
+     "key": 51,
      "name": "功能类-自动抢红包",
      "desc": "自己发的红包、专属红包、口令红包、私聊红包不抢",
      "activityIds": [
@@ -9708,7 +9661,7 @@
      ]
     },
     {
-     "key": 54,
+     "key": 52,
      "name": "全屏广告-账号信息页面-新人SVIP领取弹窗",
      "rules": [
       {
@@ -9719,7 +9672,7 @@
      ]
     },
     {
-     "key": 55,
+     "key": 53,
      "name": "局部广告-动态页-卡片广告",
      "desc": "点击关闭",
      "rules": [
@@ -9748,7 +9701,7 @@
      ]
     },
     {
-     "key": 56,
+     "key": 54,
      "name": "功能类-QQ打卡",
      "actionMaximum": 1,
      "desc": "点击打卡-进入-立即打卡",
@@ -9778,7 +9731,7 @@
      ]
     },
     {
-     "key": 57,
+     "key": 55,
      "name": "分段广告-动态页-好友热播",
      "desc": "好友动态中的好友热播，自动选择“减少好友热播” - 默认关闭",
      "fastQuery": true,
@@ -9802,7 +9755,7 @@
      ]
     },
     {
-     "key": 58,
+     "key": 56,
      "name": "局部广告-聊天页-顶部活动浮窗",
      "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
      "enable": false,
@@ -9818,7 +9771,7 @@
      ]
     },
     {
-     "key": 59,
+     "key": 57,
      "name": "限时-应用提示-更新提示",
      "enable": false,
      "fastQuery": true,
@@ -9833,6 +9786,53 @@
        "activityIds": ".activity.SplashActivity"
       }
      ]
+    },
+    {
+     "key": 58,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "scopeKeys": [
+      13
+     ],
+     "actionMaximumKey": 0,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "TextView[text^=\"跳过\"][text.length<=10][!(vid=\"title\")]",
+       "excludeActivityIds": [
+        ".activity.ChatActivity",
+        ".search.activity.UniteSearchActivity"
+       ],
+       "excludeMatches": "[vid=\"root\"]"
+      }
+     ]
+    },
+    {
+     "key": 59,
+     "name": "启动页-跳过-QQ小程序启动页-跳过",
+     "desc": "点击右下角跳过",
+     "fastQuery": true,
+     "actionMaximum": 1,
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": [
+        "[text=\"广告\"][visibleToUser=true]",
+        "[text=\"跳过\"][visibleToUser=true]"
+       ],
+       "activityIds": [
+        ".mini.appbrand.ui.AppBrandUI",
+        ".activity.miniaio.MiniChatActivity"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -9842,22 +9842,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "@[clickable=true] >(1,2) [text=\"关闭\"]"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "局部广告-顶部卡片广告",
      "fastQuery": true,
      "rules": [
@@ -9876,7 +9860,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "权限提示-通知权限",
      "fastQuery": true,
      "matchTime": 10000,
@@ -9896,7 +9880,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "更新提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -9915,7 +9899,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "全屏广告-播放页-插入广告",
      "desc": "视频播放前或播放中途插入的广告",
      "rules": [
@@ -9932,7 +9916,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "青少年弹窗",
      "quickFind": true,
      "activityIds": "org.qiyi.android.video.MainActivity",
@@ -9945,7 +9929,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "我的-顶部广告",
      "quickFind": true,
      "activityIds": "org.qiyi.android.video.MainActivity",
@@ -9956,7 +9940,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "版本更新",
      "quickFind": true,
      "matchTime": 10000,
@@ -9976,7 +9960,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "播放页-插入广告",
      "enable": false,
      "desc": "视频播放前或播放中途插入的广告。默认关闭。",
@@ -9985,6 +9969,22 @@
       {
        "key": 0,
        "matches": "@RelativeLayout[id=\"com.qiyi.video:id/unused_res_a\"] > TextView[text=\"关闭广告\"]"
+      }
+     ]
+    },
+    {
+     "key": 8,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "@[clickable=true] >(1,2) [text=\"关闭\"]"
       }
      ]
     }
@@ -9996,27 +9996,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "actionMaximumKey": 0,
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
-      },
-      {
-       "key": 1,
-       "matches": "[vid=\"ms_skipView\"][visibleToUser=true]"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "权限提示-定位权限",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -10054,7 +10033,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "更新提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -10074,7 +10053,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "权限提示-通知权限",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -10090,7 +10069,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "功能类-通勤卡添加至桌面",
      "desc": "点击取消",
      "fastQuery": true,
@@ -10107,7 +10086,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "全屏广告",
      "rules": [
       {
@@ -10118,7 +10097,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "局部广告",
      "rules": [
       {
@@ -10144,7 +10123,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "地图上方黄页横幅",
      "quickFind": true,
      "activityIds": [
@@ -10163,7 +10142,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "打车界面-右侧悬浮球",
      "quickFind": true,
      "activityIds": "com.baidu.baidumaps.MapsActivity",
@@ -10174,7 +10153,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "美食大礼包弹窗",
      "enable": false,
      "quickFind": true,
@@ -10185,7 +10164,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "酒店提前订弹窗",
      "enable": false,
      "quickFind": true,
@@ -10196,7 +10175,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "打车界面-弹窗广告",
      "enable": false,
      "quickFind": true,
@@ -10213,7 +10192,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "打开通知权限",
      "enable": false,
      "quickFind": true,
@@ -10224,7 +10203,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "通勤卡-添加至桌面",
      "enable": false,
      "desc": "点击取消",
@@ -10235,6 +10214,27 @@
        "key": 0,
        "matches": "TextView[id=\"com.baidu.BaiduMap:id/tv_dialog_cancel\"]",
        "activityIds": "com.baidu.baidumaps.MapsActivity"
+      }
+     ]
+    },
+    {
+     "key": 13,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "actionMaximumKey": 0,
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
+      },
+      {
+       "key": 1,
+       "matches": "[vid=\"ms_skipView\"][visibleToUser=true]"
       }
      ]
     }
@@ -10493,31 +10493,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "matchRoot": true,
-     "fastQuery": true,
-     "actionMaximum": 2,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[vid=\"count_down\" || vid=\"skip\"][visibleToUser=true]",
-       "actionCd": 500
-      },
-      "[id=\"tv.danmaku.bili:id/count_down\"][text^=\"跳\"]",
-      {
-       "key": 2,
-       "anyMatches": [
-        "TextView[id=\"tv.danmaku.bili:id/count_down\"][text^=\"跳过\"]",
-        "TextView[id=\"tv.danmaku.bili:id/skip\"][text^=\"跳过\"]"
-       ]
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "局部广告-评论区顶部公告横幅",
      "rules": [
       {
@@ -10540,7 +10515,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "分段广告-动态推荐卡片广告",
      "desc": "点击卡片右上角[广告]按钮-点击不感兴趣",
      "fastQuery": true,
@@ -10564,7 +10539,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "功能类-自动[展开]视频简介",
      "desc": "点击横版视频标题右侧",
      "rules": [
@@ -10577,7 +10552,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "功能类-自动[关闭]弹幕",
      "desc": "仅在视频详情页生效",
      "rules": [
@@ -10591,7 +10566,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "更新提示",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -10620,7 +10595,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "局部广告-视频页广告",
      "desc": "领取大会员月卡,B站免流星卡",
      "fastQuery": true,
@@ -10655,7 +10630,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "局部广告-直播间悬浮窗广告",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -10691,7 +10666,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "权限提示-通知权限",
      "fastQuery": true,
      "matchTime": 10000,
@@ -10719,7 +10694,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "分段广告-首页推荐视频卡片广告",
      "desc": "广告/创作推广/直播/会员购 等",
      "fastQuery": true,
@@ -10785,7 +10760,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "局部广告-个性化内容推荐弹窗",
      "fastQuery": true,
      "matchTime": 10000,
@@ -10805,7 +10780,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "全屏广告-会员弹窗",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -10858,7 +10833,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "全屏广告-分享稿件弹窗",
      "desc": "点击关闭",
      "matchTime": 10000,
@@ -10873,7 +10848,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "分段广告-搜索结果广告",
      "desc": "①点击右下角[菜单] ②点击[不感兴趣]",
      "fastQuery": true,
@@ -10908,7 +10883,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "分段广告-视频详情页下方推广",
      "desc": "关闭[广告/推广/直播/纪录片/课堂/游戏], 含暂停时出现的广告",
      "fastQuery": true,
@@ -10976,7 +10951,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "功能类-自动关闭故事模式",
      "desc": "播放视频时退出竖屏模式",
      "matchTime": 10000,
@@ -10993,7 +10968,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "功能类-自动点击评论区的[展开更多评论]",
      "rules": [
       {
@@ -11009,7 +10984,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "功能类-自动领取会员经验",
      "rules": [
       {
@@ -11020,7 +10995,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "功能类-自动点击查看原图",
      "rules": [
       {
@@ -11039,7 +11014,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "评价提示",
      "rules": [
       {
@@ -11053,7 +11028,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "功能类-直播自动点赞",
      "desc": "左下角提示-点击",
      "rules": [
@@ -11065,7 +11040,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "功能类-直播自动投喂粉丝团",
      "desc": "左下角提示-点击投喂_需要0.1米谨慎开启(虽然只有一次)",
      "matchTime": 10000,
@@ -11079,7 +11054,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "功能类-视频自动x1.25倍速(⚠️三选一)",
      "desc": "依次点击 ①视频 ②更多 ③1.25倍速",
      "fastQuery": true,
@@ -11121,7 +11096,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "功能类-视频自动x1.5倍速(⚠️三选一)",
      "desc": "依次点击 ①视频 ②更多 ③1.5倍速",
      "fastQuery": true,
@@ -11140,7 +11115,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "功能类-视频自动x2.0倍速(⚠️三选一)",
      "desc": "依次点击 ①视频 ②更多 ③1.25倍速",
      "fastQuery": true,
@@ -11159,7 +11134,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 24,
      "name": "功能类-折叠评论自动展开",
      "desc": "字数太多的评论自动点击展开",
      "rules": [
@@ -11175,7 +11150,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 25,
      "name": "局部广告-首页浮标广告",
      "rules": [
       {
@@ -11186,7 +11161,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 26,
      "name": "权限提示-悬浮窗权限",
      "desc": "点击[暂不开启]小窗模式",
      "rules": [
@@ -11204,7 +11179,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 27,
      "name": "局部广告-顶部黄色横幅提示",
      "desc": "点击横幅右边x掉",
      "rules": [
@@ -11216,7 +11191,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 28,
      "name": "功能类-创作中心自动展开更多",
      "desc": "点击[展开更多]",
      "fastQuery": true,
@@ -11234,7 +11209,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 29,
      "name": "局部广告-会员购",
      "desc": "底部横幅Ad",
      "rules": [
@@ -11246,7 +11221,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 30,
      "name": "局部广告-视频页-即将展示Ad",
      "desc": "视频途中[x秒后展示广告] -> 取消",
      "rules": [
@@ -11258,7 +11233,7 @@
      ]
     },
     {
-     "key": 32,
+     "key": 31,
      "name": "其他-完善信息弹窗",
      "desc": "按[返回键]",
      "rules": [
@@ -11271,7 +11246,7 @@
      ]
     },
     {
-     "key": 33,
+     "key": 32,
      "name": "功能类-直播间抽奖弹窗",
      "desc": "自动关闭直播间抽奖(福袋)结果",
      "rules": [
@@ -11283,7 +11258,7 @@
      ]
     },
     {
-     "key": 34,
+     "key": 33,
      "name": "全屏广告-视频暂停时的广告",
      "desc": "x掉",
      "rules": [
@@ -11295,7 +11270,7 @@
      ]
     },
     {
-     "key": 35,
+     "key": 34,
      "name": "青少年模式弹窗",
      "quickFind": true,
      "matchTime": 10000,
@@ -11308,7 +11283,7 @@
      ]
     },
     {
-     "key": 36,
+     "key": 35,
      "name": "动态推荐广告卡片",
      "desc": "点击卡片右上角[广告]按钮-点击不感兴趣",
      "quickFind": true,
@@ -11330,7 +11305,7 @@
      ]
     },
     {
-     "key": 37,
+     "key": 36,
      "name": "视频底部与评论区中间卡片式广告",
      "enable": false,
      "desc": "需点击二次弹窗 屏蔽原因",
@@ -11355,7 +11330,7 @@
      ]
     },
     {
-     "key": 38,
+     "key": 37,
      "name": "更新弹窗",
      "quickFind": true,
      "actionMaximum": 1,
@@ -11374,7 +11349,7 @@
      ]
     },
     {
-     "key": 39,
+     "key": 38,
      "name": "直播间卡片广告",
      "desc": "直播间底部售卖卡片-点击右上角x",
      "quickFind": true,
@@ -11388,7 +11363,7 @@
      ]
     },
     {
-     "key": 40,
+     "key": 39,
      "name": "请求通知权限弹窗",
      "enable": false,
      "quickFind": true,
@@ -11408,7 +11383,7 @@
      ]
     },
     {
-     "key": 41,
+     "key": 40,
      "name": "首页-推荐视频卡片广告",
      "enable": false,
      "quickFind": true,
@@ -11428,7 +11403,7 @@
      ]
     },
     {
-     "key": 42,
+     "key": 41,
      "name": "其他-悬浮窗功能",
      "desc": "暂不开启",
      "fastQuery": true,
@@ -11450,7 +11425,7 @@
      ]
     },
     {
-     "key": 43,
+     "key": 42,
      "name": "通知提示-订阅感兴趣的通知",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -11468,7 +11443,7 @@
      ]
     },
     {
-     "key": 44,
+     "key": 43,
      "name": "分段广告-视频及搜索卡片广告",
      "desc": "关闭视频流和搜索结果中的广告卡片，包括视频底部、评论区中间、详情页下方等位置",
      "enable": false,
@@ -11533,7 +11508,7 @@
      ]
     },
     {
-     "key": 45,
+     "key": 44,
      "name": "功能类-登录授权",
      "desc": "点击确认授权按钮",
      "enable": false,
@@ -11549,7 +11524,7 @@
      ]
     },
     {
-     "key": 46,
+     "key": 45,
      "name": "分段广告-视频卡片广告",
      "desc": "关闭视频流中的广告卡片，包括视频底部、评论区中间、详情页下方等位置",
      "enable": true,
@@ -11567,7 +11542,7 @@
      ]
     },
     {
-     "key": 47,
+     "key": 46,
      "name": "限时-应用提示-兴趣推荐",
      "enable": true,
      "desc": "点击[返回]",
@@ -11587,7 +11562,7 @@
      ]
     },
     {
-     "key": 48,
+     "key": 47,
      "name": "持续-应用提示弹窗-青少年弹窗",
      "enable": false,
      "desc": "点击[不再提醒]",
@@ -11604,7 +11579,7 @@
      ]
     },
     {
-     "key": 49,
+     "key": 48,
      "name": "限时-应用提示-完善信息弹窗",
      "enable": true,
      "desc": "点击[返回]",
@@ -11624,7 +11599,7 @@
      ]
     },
     {
-     "key": 50,
+     "key": 49,
      "name": "全屏广告-视频暂停广告倒计时",
      "desc": "广告即将播放时取消",
      "rules": [
@@ -11641,7 +11616,7 @@
      ]
     },
     {
-     "key": 51,
+     "key": 50,
      "name": "局部广告-视频播放页中间的广告",
      "desc": "点击关闭",
      "enable": false,
@@ -11657,6 +11632,31 @@
        "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
        "preKeys": [
         0
+       ]
+      }
+     ]
+    },
+    {
+     "key": 51,
+     "name": "启动页-跳过",
+     "matchRoot": true,
+     "fastQuery": true,
+     "actionMaximum": 2,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[vid=\"count_down\" || vid=\"skip\"][visibleToUser=true]",
+       "actionCd": 500
+      },
+      "[id=\"tv.danmaku.bili:id/count_down\"][text^=\"跳\"]",
+      {
+       "key": 2,
+       "anyMatches": [
+        "TextView[id=\"tv.danmaku.bili:id/count_down\"][text^=\"跳过\"]",
+        "TextView[id=\"tv.danmaku.bili:id/skip\"][text^=\"跳过\"]"
        ]
       }
      ]
@@ -12050,22 +12050,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
-       "excludeActivityIds": ".search.activity.SearchResultActivity"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "局部广告",
      "desc": "点击x掉",
      "fastQuery": true,
@@ -12104,7 +12088,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "更新提示-关闭更新弹窗",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -12121,7 +12105,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "功能类-自动[查看原图]",
      "desc": "聊天查看图片时,点击[查看原图]",
      "rules": [
@@ -12133,7 +12117,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "权限提示-通知权限",
      "desc": "点击[暂不]/[以后再说]/[禁止]/[保持现状]",
      "rules": [
@@ -12169,7 +12153,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "功能类-自动勾选原图",
      "desc": "聊天发送图片时自动勾选原图",
      "fastQuery": true,
@@ -12194,7 +12178,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "全屏广告-小组件弹窗",
      "desc": "关闭弹窗",
      "actionMaximum": 1,
@@ -12231,7 +12215,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "全屏广告",
      "desc": "点击[不感兴趣/知道了]",
      "fastQuery": true,
@@ -12264,7 +12248,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "权限提示-录音权限",
      "desc": "点击[以后再说]",
      "actionMaximum": 1,
@@ -12281,7 +12265,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "权限提示-通讯录权限",
      "desc": "点击[拒绝]",
      "actionMaximum": 1,
@@ -12298,7 +12282,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "青少年模式",
      "desc": "点击[关闭/不再提醒/我知道了]",
      "rules": [
@@ -12332,7 +12316,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "权限提示-定位权限",
      "desc": "直接关闭所有类似形状窗口",
      "fastQuery": true,
@@ -12359,7 +12343,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "全屏广告-汽水音乐VIP",
      "desc": "点击关闭",
      "rules": [
@@ -12374,7 +12358,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "其他-个性化推荐弹窗",
      "desc": "点击[稍后再说]",
      "rules": [
@@ -12389,7 +12373,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "功能类-刷到推广视频时[上滑]",
      "desc": "广告/应用/购物/咨询/服务/预约/子薇剧场 等推广视频",
      "rules": [
@@ -12410,7 +12394,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "功能类-刷到游戏视频时[上滑]",
      "desc": "游戏类推广视频",
      "rules": [
@@ -12423,7 +12407,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "功能类-刷到直播时[上滑]",
      "desc": "不想看直播,划掉",
      "rules": [
@@ -12436,7 +12420,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "功能类-自动领取别人发的红包",
      "desc": "点击 ①抖音红包 ②弹窗-开红包 ③返回 ④x掉已领完弹窗",
      "fastQuery": true,
@@ -12473,7 +12457,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "功能类-自动抢口令红包",
      "desc": "点击 ①口令红包 ②弹窗 ③一键发口令",
      "fastQuery": true,
@@ -12499,7 +12483,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "权限提示-相机权限",
      "desc": "点击[以后再说]",
      "actionMaximum": 1,
@@ -12519,7 +12503,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "功能类-评论区-自动展开评论",
      "desc": "只展开一级评论，不点击展示更多",
      "fastQuery": true,
@@ -12544,7 +12528,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "局部广告-直播-关闭推荐直播间",
      "desc": "刷到直播-> 可能喜欢这些直播 -> x掉",
      "rules": [
@@ -12556,7 +12540,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "局部广告-评论区-评论氛围满意度",
      "desc": "评论氛围满意度卡片-> x掉",
      "fastQuery": true,
@@ -12580,7 +12564,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "功能类-评论区-展开部分折叠评论",
      "desc": "最底部已折叠部分评论-> 点击[展开]",
      "fastQuery": true,
@@ -12601,7 +12585,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "全屏广告-视频流-是广告认可不?[上滑]",
      "desc": "问你刚才是不是广告?-> 划掉",
      "rules": [
@@ -12613,7 +12597,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 24,
      "name": "局部广告-视频流-当前直播满意?",
      "desc": "刷到直播看一段出现[你对直播满意吗]-> x掉",
      "rules": [
@@ -12625,7 +12609,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 25,
      "name": "其他-账号详情-商品页",
      "desc": "进入账号详情弹出的商品-> x掉",
      "rules": [
@@ -12640,7 +12624,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 26,
      "name": "功能类-横屏直播时自动[关闭]弹幕",
      "desc": "点击1次[关闭弹幕]图标",
      "rules": [
@@ -12656,7 +12640,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 27,
      "name": "功能类-自动开启[自动连播]",
      "desc": "仅在刚进抖音时第1个视频生效, ①[长按]视频 ②开启[自动联播]",
      "fastQuery": true,
@@ -12680,7 +12664,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 28,
      "name": "全屏广告-视频推荐广告",
      "desc": "通过返回操作跳过广告",
      "rules": [
@@ -12696,7 +12680,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 29,
      "name": "关闭用户推荐",
      "enable": false,
      "rules": [
@@ -12728,7 +12712,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 30,
      "name": "关闭朋友推荐弹窗",
      "quickFind": true,
      "activityIds": [
@@ -12744,7 +12728,7 @@
      ]
     },
     {
-     "key": 32,
+     "key": 31,
      "name": "首页左上角广告",
      "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
      "snapshotUrls": "https://i.gkd.li/import/12749276",
@@ -12754,7 +12738,7 @@
      ]
     },
     {
-     "key": 33,
+     "key": 32,
      "name": "广告弹窗",
      "quickFind": true,
      "snapshotUrls": "https://i.gkd.li/import/12769137",
@@ -12764,7 +12748,7 @@
      ]
     },
     {
-     "key": 34,
+     "key": 33,
      "name": "去商店评分",
      "quickFind": true,
      "actionMaximum": 1,
@@ -12779,7 +12763,7 @@
      ]
     },
     {
-     "key": 35,
+     "key": 34,
      "name": "设置无声进入抖音",
      "enable": false,
      "quickFind": true,
@@ -12791,7 +12775,7 @@
      ]
     },
     {
-     "key": 36,
+     "key": 35,
      "name": "请求开启通知提示信息",
      "enable": false,
      "desc": "自动点击“暂不”",
@@ -12811,7 +12795,7 @@
      ]
     },
     {
-     "key": 37,
+     "key": 36,
      "name": "休息提醒",
      "enable": false,
      "quickFind": true,
@@ -12827,7 +12811,7 @@
      ]
     },
     {
-     "key": 38,
+     "key": 37,
      "name": "添加快捷方式到桌面",
      "actionMaximum": 1,
      "resetMatch": "app",
@@ -12847,7 +12831,7 @@
      ]
     },
     {
-     "key": 39,
+     "key": 38,
      "name": "关闭商城推荐",
      "desc": "点击【不感兴趣】",
      "snapshotUrls": "https://i.gkd.li/import/13800207",
@@ -12857,7 +12841,7 @@
      ]
     },
     {
-     "key": 40,
+     "key": 39,
      "name": "更新提示",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -12877,7 +12861,7 @@
      ]
     },
     {
-     "key": 41,
+     "key": 40,
      "name": "功能类-[添加快捷方式到桌面]弹窗",
      "desc": "关闭弹窗",
      "actionMaximum": 1,
@@ -12899,7 +12883,7 @@
      ]
     },
     {
-     "key": 42,
+     "key": 41,
      "name": "局部广告-拍同款弹窗",
      "desc": "点击不感兴趣",
      "enable": false,
@@ -12912,7 +12896,7 @@
      ]
     },
     {
-     "key": 43,
+     "key": 42,
      "name": "全屏广告-低价秒杀券弹窗",
      "desc": "点击关闭",
      "enable": false,
@@ -12929,7 +12913,7 @@
      ]
     },
     {
-     "key": 44,
+     "key": 43,
      "name": "局部广告-直播间右下角浮窗",
      "desc": "点击x掉",
      "fastQuery": true,
@@ -12950,7 +12934,7 @@
      ]
     },
     {
-     "key": 45,
+     "key": 44,
      "name": "局部广告-悬浮广告",
      "rules": [
       {
@@ -12961,7 +12945,7 @@
      ]
     },
     {
-     "key": 46,
+     "key": 45,
      "name": "功能类-个人主页自动选中作品页面",
      "rules": [
       {
@@ -12976,7 +12960,7 @@
      ]
     },
     {
-     "key": 47,
+     "key": 46,
      "name": "定位提示",
      "desc": "直接关闭所有类似形状窗口",
      "fastQuery": true,
@@ -12993,7 +12977,7 @@
      ]
     },
     {
-     "key": 48,
+     "key": 47,
      "name": "功能类-申请开启小组件弹窗",
      "desc": "点击【暂不开启】",
      "enable": false,
@@ -13006,7 +12990,7 @@
      ]
     },
     {
-     "key": 49,
+     "key": 48,
      "name": "全屏广告-老用户福利",
      "desc": "点击【不感兴趣】",
      "activityIds": "com.ss.android.ugc.aweme.main.MainActivity",
@@ -13017,7 +13001,7 @@
      ]
     },
     {
-     "key": 50,
+     "key": 49,
      "name": "全屏广告-小程序内弹窗广告",
      "desc": "x掉",
      "rules": [
@@ -13029,7 +13013,7 @@
      ]
     },
     {
-     "key": 51,
+     "key": 50,
      "name": "功能类-自动抢口令红包🧧",
      "desc": "点击 ①口令红包 ②弹窗 ③一键发口令",
      "fastQuery": true,
@@ -13040,6 +13024,22 @@
        "key": 0,
        "matches": "@ImageView + [text=\"抖音红包「口令」\"][visibleToUser=true]",
        "activityIds": ".main.MainActivity"
+      }
+     ]
+    },
+    {
+     "key": 51,
+     "name": "启动页-跳过",
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+       "excludeActivityIds": ".search.activity.SearchResultActivity"
       }
      ]
     }
@@ -13454,22 +13454,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "@[desc=\"跳过广告\"][clickable=true] > [text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
-       "actionDelay": 1000
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "更新提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -13487,7 +13471,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "局部广告-首页右侧悬浮广告",
      "fastQuery": true,
      "rules": [
@@ -13516,7 +13500,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "全屏广告",
      "fastQuery": true,
      "rules": [
@@ -13594,7 +13578,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "全屏广告-阅读页面关注作者弹窗",
      "fastQuery": true,
      "rules": [
@@ -13606,7 +13590,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "分段广告-阅读页面广告",
      "fastQuery": true,
      "activityIds": ".reader.ui.ReaderActivity",
@@ -13699,7 +13683,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "评价提示-请求好评弹窗",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -13713,7 +13697,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "权限提示-通知权限",
      "desc": "点击\"取消\"",
      "fastQuery": true,
@@ -13754,7 +13738,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "功能类-误入直播后自动[退出]",
      "desc": "配合 看广告自动领奖励 使用",
      "fastQuery": true,
@@ -13773,7 +13757,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "功能类-看广告自动领奖励",
      "fastQuery": true,
      "activityIds": "com.ss.android.excitingvideo.ExcitingVideoActivity",
@@ -13811,7 +13795,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "评价提示-点评此书弹窗",
      "desc": "点击[取消]",
      "actionMaximum": 1,
@@ -13828,7 +13812,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "功能类-观看广告自动静音",
      "desc": "点击1次, activity刷新后会重置",
      "fastQuery": true,
@@ -13848,7 +13832,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "其他-添加桌面小组件",
      "desc": "点击[取消]",
      "rules": [
@@ -13860,7 +13844,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "功能类-刷短剧时半自动[不喜听书]",
      "desc": "前提需手动长按小说标签的视频, ①点击[不感兴趣] ②选择[不喜欢听书]",
      "activityIds": ".pages.main.MainFragmentActivity",
@@ -13880,7 +13864,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "功能类-自动[展开更多]评论",
      "desc": "小说段评区/评分区; 短剧评论区/剧评区, 点击[展开/展开更多/展开n条回复]",
      "fastQuery": true,
@@ -13910,7 +13894,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "功能类-自动[展开]简介",
      "desc": "小说/短剧简介, 点击1次[展开]",
      "actionMaximum": 1,
@@ -13932,7 +13916,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "功能类-观看广告自动领取奖励",
      "rules": [
       {
@@ -13948,7 +13932,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "卡片式广告",
      "activityIds": [
       "com.dragon.read.ad.banner.ui",
@@ -13972,7 +13956,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "优惠券弹窗",
      "enable": false,
      "rules": [
@@ -13984,7 +13968,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "分段广告",
      "quickFind": true,
      "enable": false,
@@ -14023,7 +14007,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "请求通知权限弹窗",
      "enable": false,
      "desc": "自动点击【取消】",
@@ -14034,7 +14018,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "局部广告-首页-右侧红包浮窗",
      "fastQuery": true,
      "matchTime": 20000,
@@ -14053,7 +14037,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "评价提示",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -14070,7 +14054,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "全屏广告-书城-广告弹窗",
      "desc": "【X】",
      "fastQuery": true,
@@ -14091,7 +14075,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "评价提示-阅读",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -14105,7 +14089,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 24,
      "name": "局部广告-阅读-卡片广告",
      "desc": "点击X",
      "fastQuery": true,
@@ -14156,7 +14140,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 25,
      "name": "全屏广告-阅读-视频广告",
      "desc": "点击【关闭】/【反馈-不感兴趣】",
      "fastQuery": true,
@@ -14194,7 +14178,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 26,
      "name": "局部广告-阅读-菜单右侧福利浮窗",
      "desc": "点击X",
      "fastQuery": true,
@@ -14214,7 +14198,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 27,
      "name": "全屏广告-弹窗广告",
      "enable": false,
      "rules": [
@@ -14231,7 +14215,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 28,
      "name": "全屏广告-会员福利弹窗",
      "desc": "点击关闭",
      "enable": false,
@@ -14244,7 +14228,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 29,
      "name": "功能类-关闭广告声音",
      "actionMaximum": 1,
      "enable": false,
@@ -14257,7 +14241,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 30,
      "name": "功能类-观看广告后点击[获得听书时长/领取成功]旁边的关闭按钮",
      "enable": false,
      "rules": [
@@ -14269,7 +14253,7 @@
      ]
     },
     {
-     "key": 32,
+     "key": 31,
      "name": "功能类-书城-底部继续阅读浮窗",
      "desc": "点击【继续阅读】旁边的x",
      "resetMatch": "app",
@@ -14281,7 +14265,7 @@
      ]
     },
     {
-     "key": 33,
+     "key": 32,
      "name": "全屏广告-VIP免费领弹窗",
      "desc": "点击x",
      "fastQuery": true,
@@ -14293,6 +14277,22 @@
      "enable": false,
      "rules": [
       "@UIImage[clickable=true] + [text=\"番茄VIP免费领\"]"
+     ]
+    },
+    {
+     "key": 33,
+     "name": "启动页-跳过",
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "@[desc=\"跳过广告\"][clickable=true] > [text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+       "actionDelay": 1000
+      }
      ]
     }
    ]
@@ -14356,22 +14356,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "更新提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -14405,7 +14389,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "功能类-截屏分享",
      "desc": "关闭截屏时app弹出的分享弹窗",
      "rules": [
@@ -14423,7 +14407,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "局部广告-首页上方消息提醒",
      "matchTime": 10000,
      "actionMaximum": 1,
@@ -14445,7 +14429,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "局部广告-首页签到卡片",
      "desc": "点击\"x\"",
      "actionMaximum": 1,
@@ -14462,7 +14446,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "局部广告-卡片广告",
      "desc": "点击关闭",
      "rules": [
@@ -14492,7 +14476,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "全屏广告",
      "desc": "点击关闭",
      "rules": [
@@ -14509,7 +14493,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "功能类-一键点亮角落",
      "desc": "点击[一键点亮]",
      "rules": [
@@ -14521,7 +14505,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "权限提示-授权蓝牙",
      "desc": "点击关闭",
      "matchTime": 10000,
@@ -14536,7 +14520,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "加油页面-优惠券弹窗",
      "enable": false,
      "activityIds": "com.autonavi.map.activity.NewMapActivity",
@@ -14548,7 +14532,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "通知提示-地图横条广告",
      "desc": "关闭地图页面的横条广告和弹窗提示",
      "enable": false,
@@ -14563,7 +14547,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "全屏广告-广告弹窗",
      "desc": "关闭欢迎弹窗、签到弹窗和加油优惠券弹窗",
      "enable": false,
@@ -14577,6 +14561,22 @@
       {
        "key": 1,
        "matches": "ImageView < @[desc=\"关闭\"][clickable=true] <n * > * >n View[text=\"立即领取\"]"
+      }
+     ]
+    },
+    {
+     "key": 11,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
       }
      ]
     }
@@ -14701,23 +14701,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "actionMaximumKey": 0,
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
-       "excludeActivityIds": "com.jd.lib.search.view.Activity.SearchActivity"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "局部广告-购物车页面砸金蛋",
      "desc": "点击关闭",
      "rules": [
@@ -14729,7 +14712,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "局部广告-悬浮广告",
      "desc": "关闭首页悬浮广告、参与调研提示、红包弹窗和购物车砸金蛋",
      "activityIds": "com.jingdong.app.mall.MainFrameActivity",
@@ -14765,7 +14748,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "权限提示-通知权限",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -14792,7 +14775,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "全屏广告-弹窗广告",
      "rules": [
       {
@@ -14841,7 +14824,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "局部广告-横幅广告",
      "activityIds": ".MainFrameActivity",
      "rules": [
@@ -14889,7 +14872,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "功能类-京东账号登录授权",
      "desc": "自动点击\"确认登录\"",
      "activityIds": ".WebActivity",
@@ -14900,7 +14883,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "局部广告-支付页面产品推荐",
      "desc": "自动点击右上角\"x\"",
      "activityIds": "com.jd.lib.settlement.fillorder.activity.NewFillOrderActivity",
@@ -14910,7 +14893,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "全屏广告-购物车页面支付成功弹窗广告",
      "desc": "自动点击正下方的\"x\"",
      "rules": [
@@ -14922,7 +14905,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "全屏广告-加入购物车后出现的弹窗",
      "desc": "点击[继续逛]",
      "rules": [
@@ -14934,7 +14917,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "功能类-支付订单后点击[完成/回首页]",
      "rules": [
       {
@@ -14945,7 +14928,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "功能类-支付订单后跳过开通[刷脸支付]",
      "matchTime": 10000,
      "actionMaximum": 1,
@@ -14960,7 +14943,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "功能类-展开全部订单信息",
      "desc": "订单已完成-点击全部订单信息",
      "rules": [
@@ -14982,7 +14965,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "功能类-确认收货成功-返回",
      "desc": "点击左上角 返回",
      "rules": [
@@ -14994,7 +14977,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "功能类-自动进入[快速验证]",
      "desc": "一般查看 购物车/订单 时会弹验证, 点击1次[快速验证]",
      "rules": [
@@ -15008,7 +14991,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "首页-右侧浮层广告",
      "enable": false,
      "activityIds": "com.jingdong.app.mall.MainFrameActivity",
@@ -15023,7 +15006,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "通知提示-请求打开通知",
      "enable": false,
      "activityIds": [
@@ -15043,7 +15026,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "广告弹窗",
      "enable": false,
      "rules": [
@@ -15071,7 +15054,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "首页弹窗-打开通知",
      "enable": false,
      "desc": "自动点击正下方的【x】",
@@ -15085,7 +15068,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "通知提示",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -15104,7 +15087,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "通知提示-关闭支付时各类开通弹窗",
      "desc": "关闭支付时弹出的免密、快付、人脸等弹窗",
      "enable": false,
@@ -15131,7 +15114,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "功能类-京东账号自动登录",
      "desc": "自动点击[确认登录]",
      "matchTime": 10000,
@@ -15145,7 +15128,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "持续-应用提示弹窗-还款免密弹窗",
      "enable": false,
      "desc": "关闭",
@@ -15154,6 +15137,23 @@
        "key": 0,
        "matches": "@[id=\"com.jd.lib.jdpaysdk.feature:id/aw\"] + TextView[text=\"京东支付邀请你\"]",
        "activityIds": "com.wangyin.payment.jdpaysdk.counter.ui.pay.CounterActivity"
+      }
+     ]
+    },
+    {
+     "key": 22,
+     "name": "启动页-跳过",
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "actionMaximumKey": 0,
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+       "excludeActivityIds": "com.jd.lib.search.view.Activity.SearchActivity"
       }
      ]
     }
@@ -16170,21 +16170,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[vid=\"splash_skip_text\"]"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "全屏广告-朋友推荐弹窗",
      "rules": [
       {
@@ -16195,7 +16180,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "全屏广告",
      "fastQuery": true,
      "activityIds": [
@@ -16222,7 +16207,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "全屏广告-个人主页弹窗",
      "fastQuery": true,
      "activityIds": "com.yxcorp.gifshow.HomeActivity",
@@ -16238,7 +16223,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "分段广告-悬浮广告",
      "desc": "①点击x掉 ②点击[确定]",
      "fastQuery": true,
@@ -16263,7 +16248,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "评价提示",
      "desc": "x掉",
      "rules": [
@@ -16275,7 +16260,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "功能类-刷到推广视频时[上滑]",
      "desc": "广告/购物/游戏/汽车/咨询/应用/一键出片/品牌活动/测一测 等推广视频",
      "rules": [
@@ -16300,7 +16285,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "局部广告-用户资料页广告",
      "desc": "①点击x掉 ②点击[不感兴趣] ③选一个[理由]",
      "fastQuery": true,
@@ -16327,7 +16312,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "功能类-刷到直播时[上滑]",
      "desc": "不想看直播,划掉",
      "rules": [
@@ -16341,7 +16326,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "权限提示-通讯录权限",
      "desc": "点击[以后再说]",
      "rules": [
@@ -16356,7 +16341,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "功能类-[上滑]继续看短剧",
      "desc": "出现 广告 时上滑跳过, ①读秒结束后[上滑]",
      "rules": [
@@ -16368,7 +16353,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "全屏广告-红包弹窗",
      "fastQuery": true,
      "rules": [
@@ -16380,7 +16365,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "青少年弹窗",
      "actionMaximum": 1,
      "resetMatch": "app",
@@ -16392,7 +16377,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "功能类-自动[退出]视频广告页",
      "desc": "app跳转ks时出现",
      "enable": false,
@@ -16410,7 +16395,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "跳转ks时进打卡页-[返回]",
      "desc": "按[返回键]",
      "enable": false,
@@ -16426,7 +16411,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "📺视频页-[不感兴趣]这些活动",
      "desc": "①快手热榜 ②每日打卡 ③签到",
      "rules": [
@@ -16441,7 +16426,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "📺视频页-长按直播-不感兴趣该内容",
      "desc": "点击[不感兴趣该内容]",
      "rules": [
@@ -16456,7 +16441,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "📺视频页-长按视频-不感兴趣",
      "desc": "点击[不感兴趣]",
      "enable": false,
@@ -16472,7 +16457,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "🦜脚本刷视频(辅助)-保持在刷视频页",
      "desc": "⚠️误进评论区,直播间,任务中心等-->返回键",
      "enable": false,
@@ -16520,7 +16505,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "🦜脚本刷广告(辅助)-保持在刷广告相关页",
      "desc": "⚠️①重启自进任务中心 ②误进与看广告无关页会返回",
      "enable": false,
@@ -16620,7 +16605,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "⛳任务页-弹窗-X掉",
      "desc": "组件,绑卡,邀好友,瓜分,...",
      "fastQuery": true,
@@ -16667,7 +16652,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "⛳任务页-刷视频赚金币-领取",
      "desc": "有待领金币-立即领取",
      "enable": false,
@@ -16698,7 +16683,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "⛳任务页-❗网络错误",
      "desc": "页面加载出错or已无可看的广告, 点击[重试/刷新/知道了]",
      "fastQuery": true,
@@ -16732,7 +16717,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "🤳看广告-已看完-退出",
      "desc": "已成功领取奖励",
      "fastQuery": true,
@@ -16761,7 +16746,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "🤳看广告-额外获取xx金币",
      "desc": "含跳转app,不含下载app",
      "enable": false,
@@ -16791,7 +16776,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 24,
      "name": "🤳看广告-黑了就不看",
      "desc": "只可领1金币时直接退出",
      "fastQuery": true,
@@ -16808,7 +16793,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 25,
      "name": "🤳看广告-误入xx页-返回",
      "desc": "点击返回",
      "fastQuery": true,
@@ -16868,7 +16853,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 26,
      "name": "🤳任务页-自动去看广告",
      "desc": "点击[领福利]",
      "forcedTime": 15000,
@@ -16893,7 +16878,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 27,
      "name": "🤳任务页-自动开宝箱",
      "desc": "①开宝箱 ②(弹窗)去看广告",
      "order": -1,
@@ -16921,7 +16906,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 28,
      "name": "🤳看广告-自动再看1个",
      "desc": "弹窗-点击[领取奖励]",
      "fastQuery": true,
@@ -16942,7 +16927,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 29,
      "name": "🤳看广告-惊喜弹窗-x掉",
      "desc": "下方 惊喜红包弹窗-x掉",
      "enable": false,
@@ -16961,7 +16946,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 30,
      "name": "📡直播间-确认[退出]直播",
      "desc": "①点击[退出] ②直播中途结束-[返回键] ③点击[放弃]",
      "fastQuery": true,
@@ -16991,7 +16976,7 @@
      ]
     },
     {
-     "key": 32,
+     "key": 31,
      "name": "📡直播间-看完-返回键",
      "desc": "①出现[已领取] ②出现[倒计时 00:01] ③延时2s按[返回键]",
      "fastQuery": true,
@@ -17029,7 +17014,7 @@
      ]
     },
     {
-     "key": 33,
+     "key": 32,
      "name": "📡直播间-已可领奖励时退出",
      "desc": "(⚠️闲时勿用,影响正常看直播) 不存在任务倒计时的4s后,点击[右上角x]掉直播",
      "fastQuery": true,
@@ -17064,7 +17049,7 @@
      ]
     },
     {
-     "key": 34,
+     "key": 33,
      "name": "📡直播间-弹窗",
      "desc": "①②按[返回键] ③④⑥[x]掉 ④预约直播 ⑤右侧边栏 ⑥今日榜单",
      "enable": false,
@@ -17119,7 +17104,7 @@
      ]
     },
     {
-     "key": 35,
+     "key": 34,
      "name": "📡直播间-红包弹窗-x掉",
      "desc": "①天降红包 ②团购红包 ③主播新人券 ④双11券",
      "fastQuery": true,
@@ -17139,7 +17124,7 @@
      ]
     },
     {
-     "key": 36,
+     "key": 35,
      "name": "📡直播间-自动调低画质",
      "desc": "设清晰度为[流畅/高清]",
      "fastQuery": true,
@@ -17190,7 +17175,7 @@
      ]
     },
     {
-     "key": 37,
+     "key": 36,
      "name": "🦆养鸭-自动喂鸭",
      "desc": "①领饲料球 ③6秒喂1次鸭",
      "fastQuery": true,
@@ -17213,7 +17198,7 @@
      ]
     },
     {
-     "key": 38,
+     "key": 37,
      "name": "🦆养鸭-赚饲料-任务",
      "desc": "①去签到/领奖励/去搜索/去观看",
      "fastQuery": true,
@@ -17244,7 +17229,7 @@
      ]
     },
     {
-     "key": 39,
+     "key": 38,
      "name": "🔍任务页-搜索赚金币",
      "desc": "点击[去搜索]",
      "enable": false,
@@ -17269,7 +17254,7 @@
      ]
     },
     {
-     "key": 40,
+     "key": 39,
      "name": "🔍搜索-倒计时结束后[返回]",
      "desc": "退出搜索页",
      "fastQuery": true,
@@ -17292,7 +17277,7 @@
      ]
     },
     {
-     "key": 41,
+     "key": 40,
      "name": "🔍搜索页-自动[搜索]",
      "desc": "进页面1.5秒后点击[搜索]",
      "rules": [
@@ -17311,7 +17296,7 @@
      ]
     },
     {
-     "key": 42,
+     "key": 41,
      "name": "权限提示-定位权限",
      "desc": "拒绝",
      "enable": false,
@@ -17327,7 +17312,7 @@
      ]
     },
     {
-     "key": 43,
+     "key": 42,
      "name": "权限提示-存储权限",
      "desc": "拒绝",
      "enable": false,
@@ -17344,7 +17329,7 @@
      ]
     },
     {
-     "key": 44,
+     "key": 43,
      "name": "功能来-确认[退出]小游戏",
      "desc": "弹窗-点击[知道了/以后再说/退出游戏]",
      "rules": [
@@ -17356,7 +17341,7 @@
      ]
     },
     {
-     "key": 45,
+     "key": 44,
      "name": "功能类-[退出]我的小游戏页",
      "desc": "点击左上角 < ",
      "rules": [
@@ -17368,7 +17353,7 @@
      ]
     },
     {
-     "key": 46,
+     "key": 45,
      "name": "权限提示-[允许]获取用户资料",
      "desc": "🎮小游戏弹窗-点击[允许]",
      "rules": [
@@ -17380,7 +17365,7 @@
      ]
     },
     {
-     "key": 47,
+     "key": 46,
      "name": "📘小说-领奖",
      "desc": "①领奖 ②X掉弹窗",
      "fastQuery": true,
@@ -17398,7 +17383,7 @@
      ]
     },
     {
-     "key": 48,
+     "key": 47,
      "name": "📘小说-开启自动阅读",
      "desc": "点击 ①设置 ②开启自动阅读",
      "fastQuery": true,
@@ -17419,7 +17404,7 @@
      ]
     },
     {
-     "key": 49,
+     "key": 48,
      "name": "📘小说-阅读页-广告-x掉",
      "desc": "下方局部广告",
      "rules": [
@@ -17431,7 +17416,7 @@
      ]
     },
     {
-     "key": 50,
+     "key": 49,
      "name": "🚶‍♂️走路赚金币-领金币",
      "desc": "点击领取xxx金币",
      "activityIds": "com.yxcorp.gifshow.webview.KwaiYodaWebViewActivity",
@@ -17445,7 +17430,7 @@
      ]
     },
     {
-     "key": 51,
+     "key": 50,
      "name": "🍚饭点-领补贴",
      "desc": "①[返回键] ②弹窗 ③领饭补 ④左下角看广告",
      "activityIds": "com.yxcorp.gifshow.webview.KwaiYodaWebViewActivity",
@@ -17468,7 +17453,7 @@
      ]
     },
     {
-     "key": 52,
+     "key": 51,
      "name": "🧍‍♂️用户资料页-拉黑",
      "desc": "(⚠️慎用) ①弹窗拉黑 ②确认 ③已拉黑-返回",
      "enable": false,
@@ -17497,7 +17482,7 @@
      ]
     },
     {
-     "key": 53,
+     "key": 52,
      "name": "🧍‍♂️关注列表页-拉黑",
      "desc": "(⚠️慎用) ①点击[拉黑] ②[确认拉黑]",
      "enable": false,
@@ -17518,7 +17503,7 @@
      ]
     },
     {
-     "key": 54,
+     "key": 53,
      "name": "局部广告-提现完-优惠券弹窗",
      "desc": "①x掉 ②返回键 ③弹窗-点击[知道了]",
      "fastQuery": true,
@@ -17549,6 +17534,21 @@
        "activityIds": "com.yxcorp.gifshow.webview.KwaiYodaWebViewActivity"
       }
      ]
+    },
+    {
+     "key": 54,
+     "name": "启动页-跳过",
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[vid=\"splash_skip_text\"]"
+      }
+     ]
     }
    ]
   },
@@ -17558,21 +17558,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "TextView[text*=\"跳过\"][text.length<8][clickable=true]"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "更新提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -17603,7 +17588,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "全屏广告-弹窗广告",
      "rules": [
       {
@@ -17654,7 +17639,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "评价提示-订单调查弹窗",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -17681,7 +17666,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "局部广告-悬浮广告",
      "rules": [
       {
@@ -17715,7 +17700,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "权限提示-定位权限",
      "desc": "首页/外卖界面-\"打开位置开关弹窗\"-点击右侧x关闭",
      "actionMaximum": 1,
@@ -17745,7 +17730,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "权限提示-通知权限",
      "desc": "点击跳过",
      "fastQuery": true,
@@ -17761,7 +17746,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "全屏广告-新人返场特惠",
      "desc": "点击左上角返回",
      "rules": [
@@ -17774,7 +17759,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "全屏广告-视频页弹窗广告",
      "desc": "点击X",
      "fastQuery": true,
@@ -17796,7 +17781,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "功能类-付款后自动点击完成",
      "fastQuery": true,
      "rules": [
@@ -17814,7 +17799,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "局部广告-直播讲解悬浮窗",
      "desc": "点击关闭",
      "rules": [
@@ -17826,7 +17811,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "全屏广告-下单后开通月付提示",
      "desc": "出现后-按[返回键]",
      "rules": [
@@ -17839,7 +17824,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "更新弹窗",
      "matchTime": 10000,
      "actionMaximum": 1,
@@ -17861,7 +17846,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "请求定位弹窗",
      "enable": false,
      "desc": "首页/外卖界面-【打开位置开关弹窗】-点击右侧x关闭",
@@ -17880,7 +17865,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "请求开启通知权限弹窗",
      "enable": false,
      "desc": "点击跳过",
@@ -17895,7 +17880,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "订单完成后的红包弹窗",
      "desc": "直接关闭整个模块",
      "quickFind": true,
@@ -17912,7 +17897,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "定位提示",
      "desc": "首页/外卖界面-\"打开位置开关弹窗\"-点击右侧x关闭",
      "actionMaximum": 1,
@@ -17927,7 +17912,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "持续-功能操作-付款后点击完成",
      "enable": false,
      "fastQuery": true,
@@ -17947,7 +17932,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "持续-功能操作-骑行支付弹窗",
      "enable": false,
      "matchRoot": true,
@@ -17969,7 +17954,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "限时-应用提示-更新提示",
      "enable": false,
      "fastQuery": true,
@@ -17982,6 +17967,21 @@
        "matches": "@Button[vid=\"btn_cancel\"] + Button[vid=\"qtd\"] <n RelativeLayout > [text=\"美团App可升级至新版\"]"
       }
      ]
+    },
+    {
+     "key": 19,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "TextView[text*=\"跳过\"][text.length<8][clickable=true]"
+      }
+     ]
     }
    ]
   },
@@ -17991,22 +17991,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
-       "excludeActivityIds": ".activity.NewPageActivity"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "更新提示",
      "matchTime": 10000,
      "actionMaximum": 1,
@@ -18028,7 +18012,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "全屏广告-弹窗广告",
      "rules": [
       {
@@ -18125,7 +18109,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "局部广告-悬浮广告",
      "desc": "点击关闭",
      "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
@@ -18155,7 +18139,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "局部广告-商品详情页视频讲解窗口",
      "desc": "点击关闭⚠️需禁止pdd悬浮窗权限,否则无焦点导致失效",
      "rules": [
@@ -18176,7 +18160,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "功能类-多多视频每日自动签到",
      "fastQuery": true,
      "matchTime": 10000,
@@ -18201,7 +18185,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "功能类-[上滑]继续看视频",
      "desc": "刷视频刷到 广告/直播 时自动[上滑]",
      "rules": [
@@ -18216,7 +18200,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "功能类-发送图片时自动勾选原图",
      "fastQuery": true,
      "rules": [
@@ -18228,7 +18212,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "全屏广告-下单后出现的弹窗",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -18262,7 +18246,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "青少年模式",
      "desc": "点击[我知道了]",
      "fastQuery": true,
@@ -18277,7 +18261,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "权限提示-通知权限",
      "actionMaximum": 1,
      "resetMatch": "app",
@@ -18309,7 +18293,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "全屏广告-[个性化推荐]弹窗",
      "desc": "点击[取消]",
      "fastQuery": true,
@@ -18327,7 +18311,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "其他-登录提现页面点击[跳过]",
      "rules": [
       {
@@ -18341,7 +18325,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "功能类-关闭截图后的弹窗",
      "rules": [
       {
@@ -18353,7 +18337,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "功能类-自动处方流程",
      "desc": "自动点击处方流程到支付",
      "fastQuery": true,
@@ -18391,7 +18375,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "功能类-展开更多",
      "desc": "自动展开更多信息",
      "activityIds": ".activity.NewPageActivity",
@@ -18420,7 +18404,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "功能类-仅看此规格评价",
      "desc": "快速点击[仅看当前商品规格的评价]",
      "actionCd": 5000,
@@ -18433,7 +18417,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "功能类-视频评论进入自动静音",
      "desc": "评论=>视频=>点击[静音]按钮",
      "actionMaximum": 1,
@@ -18446,7 +18430,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "功能类-商品页视频自动静音",
      "desc": "商品详情=>点击播放视频=>点击[静音]",
      "fastQuery": true,
@@ -18465,7 +18449,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "功能类-隐藏[搜索发现]",
      "desc": "自动隐藏搜索页中[搜索发现]",
      "actionMaximum": 1,
@@ -18478,7 +18462,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "其他-跳过登录后绑定手机号",
      "desc": "登陆成功 ->请绑定手机号 ->跳过",
      "rules": [
@@ -18490,7 +18474,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "权限提示-相机权限",
      "rules": [
       {
@@ -18501,7 +18485,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "其他-退出评价跳过二次确认",
      "rules": [
       {
@@ -18512,7 +18496,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "功能类-下单后一键取消收藏",
      "desc": "一键取消收藏购刚买的商品",
      "rules": [
@@ -18524,7 +18508,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "功能类-百亿补贴自动[打卡]",
      "desc": "点击[打卡]",
      "rules": [
@@ -18541,7 +18525,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 24,
      "name": "功能类-自动加入抽福袋",
      "desc": "点击[立即加入抽福袋]",
      "rules": [
@@ -18553,7 +18537,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 25,
      "name": "功能类-搜索页-长按词条直接删除",
      "desc": "你的搜索商品历史,长按一个词条-> x掉",
      "rules": [
@@ -18565,7 +18549,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 26,
      "name": "全屏广告-多多视频划到广告自动跳过",
      "desc": "点击返回自动刷新，从而跳过广告",
      "fastQuery": true,
@@ -18588,7 +18572,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 27,
      "name": "更新弹窗",
      "enable": false,
      "rules": [
@@ -18605,7 +18589,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 28,
      "name": "首页优惠弹窗",
      "enable": false,
      "rules": [
@@ -18627,7 +18611,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 29,
      "name": "活动弹窗",
      "enable": false,
      "rules": [
@@ -18649,7 +18633,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 30,
      "name": "红包弹窗",
      "enable": false,
      "rules": [
@@ -18671,7 +18655,7 @@
      ]
     },
     {
-     "key": 32,
+     "key": 31,
      "name": "全屏广告-多多买菜抽奖弹窗",
      "enable": false,
      "activityIds": [
@@ -18685,7 +18669,7 @@
      ]
     },
     {
-     "key": 33,
+     "key": 32,
      "name": "多多视频每日签到弹窗",
      "enable": false,
      "activityIds": [
@@ -18701,7 +18685,7 @@
      ]
     },
     {
-     "key": 34,
+     "key": 33,
      "name": "全屏广告-下单成功邀请好友弹窗",
      "quickFind": true,
      "desc": "点击X",
@@ -18715,7 +18699,7 @@
      ]
     },
     {
-     "key": 35,
+     "key": 34,
      "name": "局部广告-多多视频",
      "desc": "点击【X】",
      "fastQuery": true,
@@ -18729,7 +18713,7 @@
      ]
     },
     {
-     "key": 36,
+     "key": 35,
      "name": "全屏广告-优惠卷弹窗",
      "desc": "点击【X】",
      "fastQuery": true,
@@ -18743,7 +18727,7 @@
      ]
     },
     {
-     "key": 37,
+     "key": 36,
      "name": "全屏广告-免单活动",
      "desc": "点击【X】",
      "fastQuery": true,
@@ -18764,7 +18748,7 @@
      ]
     },
     {
-     "key": 38,
+     "key": 37,
      "name": "全屏广告-红包",
      "desc": "点击【X】",
      "fastQuery": true,
@@ -18778,7 +18762,7 @@
      ]
     },
     {
-     "key": 39,
+     "key": 38,
      "name": "全屏广告-爆款限时直降",
      "desc": "点击【X】",
      "fastQuery": true,
@@ -18792,7 +18776,7 @@
      ]
     },
     {
-     "key": 40,
+     "key": 39,
      "name": "全屏广告",
      "desc": "关闭活动、红包及下单后出现的各类全屏弹窗广告",
      "enable": false,
@@ -18809,7 +18793,7 @@
      ]
     },
     {
-     "key": 41,
+     "key": 40,
      "name": "通知提示",
      "actionMaximum": 1,
      "resetMatch": "app",
@@ -18826,7 +18810,7 @@
      ]
     },
     {
-     "key": 42,
+     "key": 41,
      "name": "全屏广告-多多买菜弹窗",
      "desc": "点击关闭",
      "enable": false,
@@ -18839,7 +18823,7 @@
      ]
     },
     {
-     "key": 43,
+     "key": 42,
      "name": "局部广告-多多视频-划到广告自动跳过",
      "desc": "点击返回自动刷新，从而跳过广告",
      "fastQuery": true,
@@ -18856,7 +18840,7 @@
      ]
     },
     {
-     "key": 44,
+     "key": 43,
      "name": "全屏广告-看视频得现金弹窗",
      "desc": "点击关闭",
      "enable": false,
@@ -18865,6 +18849,22 @@
        "key": 0,
        "matches": "[vid=\"pdd\"] > FrameLayout > ViewGroup > ViewGroup > ViewGroup > ViewGroup[childCount=3] > ViewGroup[index=0] > ImageView[clickable=true]",
        "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity"
+      }
+     ]
+    },
+    {
+     "key": 44,
+     "name": "启动页-跳过",
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+       "excludeActivityIds": ".activity.NewPageActivity"
       }
      ]
     }
@@ -18935,7 +18935,7 @@
     },
     {
      "key": 4,
-     "name": "开屏广告-延迟弹出",
+     "name": "启动页-跳过-延迟弹出",
      "activityIds": [
       "com.intsig.camscanner.mainmenu.mainactivity.MainActivity"
      ],
@@ -18962,7 +18962,7 @@
     },
     {
      "key": 5,
-     "name": "开屏广告-插屏兜底",
+     "name": "启动页-跳过-插屏兜底",
      "matchTime": 20000,
      "actionMaximum": 2,
      "resetMatch": "app",
@@ -18972,7 +18972,7 @@
     },
     {
      "key": 6,
-     "name": "开屏广告-倒计时跳过",
+     "name": "启动页-跳过-倒计时跳过",
      "matchTime": 25000,
      "actionMaximum": 3,
      "resetMatch": "app",
@@ -18993,23 +18993,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "@[vid*=\"close\"] > [text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
-      },
-      "[id=\"com.taobao.taobao:id/close\"]"
-     ]
-    },
-    {
-     "key": 1,
      "name": "全屏广告-弹窗广告",
      "desc": "关闭各种全屏弹窗广告，包括会员促销、活动邀请等",
      "enable": false,
@@ -19109,7 +19092,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "局部广告-横幅广告",
      "fastQuery": true,
      "rules": [
@@ -19139,7 +19122,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "局部广告-悬浮广告",
      "fastQuery": true,
      "rules": [
@@ -19166,7 +19149,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "权限提示-通知权限",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -19195,7 +19178,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "更新提示",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -19215,7 +19198,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "功能类-关闭小额免密支付",
      "desc": "在支付前/后出现",
      "fastQuery": true,
@@ -19239,7 +19222,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "权限提示-悬浮窗权限",
      "desc": "点击[否]",
      "fastQuery": true,
@@ -19260,7 +19243,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "全屏广告-花呗推荐弹窗",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -19276,7 +19259,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "局部广告-商品详情页直播悬浮窗",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -19291,7 +19274,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "功能类-登录授权",
      "desc": "点击[确认授权]",
      "rules": [
@@ -19306,7 +19289,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "全屏广告-支付后的推荐弹窗",
      "desc": "点击关闭",
      "rules": [
@@ -19318,7 +19301,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "功能类-自动隐藏搜索页[猜你想搜][热榜]",
      "desc": "点击隐藏 ①猜你想搜 ②热榜",
      "fastQuery": true,
@@ -19335,7 +19318,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "功能类-付款前邀开通先用后付",
      "desc": "点击[不感兴趣]",
      "rules": [
@@ -19350,7 +19333,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "功能类-删除订单直接确认",
      "rules": [
       {
@@ -19361,7 +19344,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "评价提示-商品评论区评价满意度",
      "desc": "评论插入满意度卡片 -> 关闭",
      "rules": [
@@ -19373,7 +19356,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "限时福利弹窗",
      "enable": false,
      "rules": [
@@ -19399,7 +19382,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "消息页面-热门活动卡片",
      "activityIds": "com.taobao.tao.welcome.Welcome",
      "snapshotUrls": [
@@ -19412,7 +19395,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "开启系统通知提示",
      "enable": false,
      "desc": "自动点击关闭",
@@ -19435,7 +19418,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "视频页面-活动弹窗",
      "activityIds": "com.taobao.tao.welcome.Welcome",
      "snapshotUrls": "https://i.gkd.li/import/12642813",
@@ -19445,7 +19428,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "视频页面-签到弹窗",
      "enable": false,
      "activityIds": "com.taobao.tao.welcome.Welcome",
@@ -19455,7 +19438,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "版本更新",
      "quickFind": true,
      "matchTime": 10000,
@@ -19475,7 +19458,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "小额免密支付弹窗",
      "enable": false,
      "desc": "点击关闭",
@@ -19487,7 +19470,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "开启悬浮窗权限",
      "enable": false,
      "desc": "点击“否”",
@@ -19508,7 +19491,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "全屏广告-花呗升级报送征信",
      "quickFind": true,
      "matchTime": 10000,
@@ -19534,7 +19517,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 24,
      "name": "全屏广告-首页-签到奖励",
      "desc": "点击 X",
      "fastQuery": true,
@@ -19549,7 +19532,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 25,
      "name": "局部广告-悬浮/卡片/横幅广告",
      "desc": "关闭各种悬浮/卡片/横幅广告",
      "enable": false,
@@ -19562,7 +19545,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 26,
      "name": "通知提示",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -19582,7 +19565,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 27,
      "name": "功能类-关闭支付相关推荐开通",
      "desc": "关闭支付时的小额免密支付、花呗支付、先用后付等推荐开通提示",
      "enable": false,
@@ -19596,7 +19579,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 28,
      "name": "功能类-自动选中发送原图",
      "desc": "图片和视频选择器-自动选中底部中间的发送原图",
      "enable": false,
@@ -19611,7 +19594,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 29,
      "name": "全屏广告-\"「0元下单」权益\"弹窗",
      "desc": "点击关闭",
      "rules": [
@@ -19626,7 +19609,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 30,
      "name": "全屏广告-抢天降补贴弹窗",
      "desc": "点击X",
      "rules": [
@@ -19638,7 +19621,7 @@
      ]
     },
     {
-     "key": 32,
+     "key": 31,
      "name": "功能类-关闭小额免密支付开关",
      "actionMaximum": 1,
      "fastQuery": true,
@@ -19651,7 +19634,7 @@
      ]
     },
     {
-     "key": 33,
+     "key": 32,
      "name": "功能类-搜索结果-自动点击反馈理由",
      "activityIds": "com.taobao.search.sf.MainSearchResultActivity",
      "snapshotUrls": "https://i.gkd.li/i/14142196",
@@ -19661,7 +19644,7 @@
      ]
     },
     {
-     "key": 34,
+     "key": 33,
      "name": "🌾农场-自动领肥料",
      "desc": "①施满n次肥 ②兔兔挖肥料 ③右边肥料袋",
      "rules": [
@@ -19678,7 +19661,7 @@
      ]
     },
     {
-     "key": 35,
+     "key": 34,
      "name": "🌾农场-弹窗-x掉",
      "desc": "①施肥大礼包 ②首页进入 ③明天提醒",
      "rules": [
@@ -19695,7 +19678,7 @@
      ]
     },
     {
-     "key": 36,
+     "key": 35,
      "name": "💰淘金币-签到",
      "rules": [
       {
@@ -19709,7 +19692,7 @@
      ]
     },
     {
-     "key": 37,
+     "key": 36,
      "name": "持续-应用提示弹窗-开启通知弹窗",
      "enable": true,
      "desc": "点击关闭",
@@ -19729,7 +19712,7 @@
      ]
     },
     {
-     "key": 38,
+     "key": 37,
      "name": "持续-应用提示弹窗-悬浮窗权限",
      "enable": false,
      "desc": "点击[否]",
@@ -19748,7 +19731,7 @@
      ]
     },
     {
-     "key": 39,
+     "key": 38,
      "name": "全屏广告-开启物流通知",
      "rules": [
       {
@@ -19759,7 +19742,7 @@
      ]
     },
     {
-     "key": 40,
+     "key": 39,
      "name": "全屏广告-开启消息通知",
      "rules": [
       {
@@ -19767,6 +19750,23 @@
        "matches": "@Image + [text=\"不错过最新消息通知\"]",
        "activityIds": "com.taobao.tao.TBMainActivity"
       }
+     ]
+    },
+    {
+     "key": 40,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "@[vid*=\"close\"] > [text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
+      },
+      "[id=\"com.taobao.taobao:id/close\"]"
      ]
     }
    ]
@@ -19777,23 +19777,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "TextView[text*=\"跳过\"][text.length<=10]",
-       "action": "clickCenter"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "更新提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -19808,7 +19791,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "分段广告-卡片广告",
      "enable": false,
      "rules": [
@@ -20010,7 +19993,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "全屏广告-视频播放时的广告",
      "desc": "自动点击 跳过/关闭广告",
      "activityIds": [
@@ -20065,7 +20048,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "全屏广告-弹窗广告",
      "matchTime": 10000,
      "actionMaximum": 1,
@@ -20113,7 +20096,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "权限提示-通知权限",
      "matchTime": 10000,
      "actionMaximum": 1,
@@ -20135,7 +20118,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "局部广告-悬浮广告",
      "desc": "点击关闭",
      "matchTime": 10000,
@@ -20162,7 +20145,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "评价提示-视频播放界面的评价悬浮窗",
      "desc": "点击关闭",
      "rules": [
@@ -20180,7 +20163,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "青少年模式弹窗",
      "actionMaximum": 1,
      "resetMatch": "app",
@@ -20192,7 +20175,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "卡片式广告",
      "enable": false,
      "rules": [
@@ -20208,7 +20191,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "全屏广告-首页-广告弹窗",
      "resetMatch": "app",
      "actionMaximum": 1,
@@ -20221,7 +20204,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "全屏广告-首页-弹窗广告",
      "fastQuery": true,
      "matchTime": 10000,
@@ -20237,7 +20220,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "通知提示",
      "matchTime": 10000,
      "actionMaximum": 1,
@@ -20254,6 +20237,23 @@
        "matches": "@ImageView + * > [text^=\"开启通知\"]"
       }
      ]
+    },
+    {
+     "key": 12,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "TextView[text*=\"跳过\"][text.length<=10]",
+       "action": "clickCenter"
+      }
+     ]
     }
    ]
   },
@@ -20263,21 +20263,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[vid=\"tv_main_splash_skip\" || vid=\"tv_skip\"][visibleToUser=true]"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "局部广告-下方横幅广告",
      "desc": "x掉",
      "rules": [
@@ -20289,7 +20274,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "权限提示-定位权限",
      "fastQuery": true,
      "matchTime": 10000,
@@ -20308,7 +20293,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "持续-功能操作-同意认证",
      "enable": false,
      "matchTime": 5000,
@@ -20326,6 +20311,21 @@
        "matches": "@MenuItem[checked=false] < View <2 View < WebView < bc < WebView < [vid=\"h5_pc_container\"]"
       }
      ]
+    },
+    {
+     "key": 3,
+     "name": "启动页-跳过",
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[vid=\"tv_main_splash_skip\" || vid=\"tv_skip\"][visibleToUser=true]"
+      }
+     ]
     }
    ]
   },
@@ -20335,35 +20335,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[text*=\"跳过\" || text*=\"Skip\"][text.length<10][width<500 && height<200][visibleToUser=true]",
-       "excludeActivityIds": [
-        ".music.biz.setting.activity.SettingActivity",
-        ".music.biz.search.activity.SearchActivity",
-        ".music.biz.rn.activity.BgMainProcessRNActivity"
-       ]
-      },
-      {
-       "key": 1,
-       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
-       "excludeActivityIds": [
-        ".music.biz.setting.activity.SettingActivity",
-        ".music.biz.search.activity.SearchActivity"
-       ]
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "分段广告-卡片广告",
      "desc": "点击[关闭]-点击[直接关闭]/[不感兴趣]；搜索页规则触发时会收起输入法",
      "enable": false,
@@ -20442,7 +20413,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "全屏广告-弹窗广告",
      "rules": [
       {
@@ -20480,7 +20451,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "全屏广告-VIP弹窗",
      "fastQuery": true,
      "rules": [
@@ -20531,7 +20502,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "更新提示",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -20564,7 +20535,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "功能类-扫码后自动点击[授权登录]",
      "rules": [
       {
@@ -20575,7 +20546,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "其他-分享时[取消勾选]得现金",
      "desc": "仅点击1次",
      "rules": [
@@ -20589,7 +20560,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "功能类-自动领取VIP成长值",
      "desc": "自动点击[一键领取]领取VIP成长值",
      "rules": [
@@ -20603,7 +20574,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "功能类-自动打卡并关闭黑胶乐签",
      "desc": "①点击[打卡] ②关闭黑胶乐签弹窗",
      "fastQuery": true,
@@ -20626,7 +20597,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "分段广告",
      "enable": false,
      "desc": "有二次确认弹窗",
@@ -20660,7 +20631,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "我的页面-中间滚动广告",
      "quickFind": true,
      "activityIds": [
@@ -20675,7 +20646,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "主页-免费听歌",
      "quickFind": true,
      "activityIds": [
@@ -20690,7 +20661,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "播放界面广告",
      "enable": false,
      "desc": "右上角VIP小悬浮、巨幅卡片式广告",
@@ -20708,7 +20679,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "发现-顶部视频广告",
      "desc": "自动点击跳过。",
      "quickFind": true,
@@ -20722,7 +20693,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "功能升级弹窗",
      "enable": false,
      "rules": [
@@ -20739,7 +20710,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "全屏广告-播放页赞赏好音乐弹窗",
      "quickFind": true,
      "desc": "点击X",
@@ -20753,7 +20724,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "分段广告-推荐页卡片广告",
      "desc": "点击关闭-点击直接关闭",
      "fastQuery": true,
@@ -20770,7 +20741,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "分段广告-评论区广告",
      "desc": "点击[关闭]-点击[不感兴趣]",
      "fastQuery": true,
@@ -20804,7 +20775,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "全屏广告-[获得新徽章]弹窗",
      "desc": "点击关闭",
      "matchTime": 10000,
@@ -20819,7 +20790,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "持续-页面内广告-卡片广告",
      "enable": false,
      "desc": "点击[X]-点击[直接关闭]/[不感兴趣]",
@@ -20836,7 +20807,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "权限提示-通知权限",
      "desc": "点击取消",
      "rules": [
@@ -20845,6 +20816,35 @@
        "matches": "[vid=\"title\"][text=\"开启推送通知\"] < [vid=\"titleFrame\"] +n [vid=\"buttonDefaultNegative\"][text=\"取消\"][clickable=true]",
        "activityIds": [
         ".activity.MainActivity"
+       ]
+      }
+     ]
+    },
+    {
+     "key": 20,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[text*=\"跳过\" || text*=\"Skip\"][text.length<10][width<500 && height<200][visibleToUser=true]",
+       "excludeActivityIds": [
+        ".music.biz.setting.activity.SettingActivity",
+        ".music.biz.search.activity.SearchActivity",
+        ".music.biz.rn.activity.BgMainProcessRNActivity"
+       ]
+      },
+      {
+       "key": 1,
+       "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+       "excludeActivityIds": [
+        ".music.biz.setting.activity.SettingActivity",
+        ".music.biz.search.activity.SearchActivity"
        ]
       }
      ]
@@ -21874,43 +21874,6 @@
     },
     {
      "key": 8,
-     "name": "开屏广告-微信小程序",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "forcedTime": 10000,
-     "priorityTime": 10000,
-     "activityIds": [
-      ".plugin.appbrand.ui.AppBrandUI",
-      ".plugin.appbrand.launching.AppBrandLaunchProxyUI",
-      ".plugin.appbrand.ui.AppBrandPluginUI"
-     ],
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": [
-        "[text=\"广告\" || text=\"廣告\"][visibleToUser=true]",
-        "[text=\"跳过\" || text=\"跳過\"][visibleToUser=true]"
-       ],
-       "actionDelay": 800
-      },
-      {
-       "key": 1,
-       "matches": "@TextView[text*=\"跳过\"][text.length<10][height<150] <<(25-n) FrameLayout[childCount=2] <(1,2) * < [id=\"android:id/content\"]",
-       "actionCd": 500
-      },
-      {
-       "key": 2,
-       "matches": [
-        "[text=\"广告\"][visibleToUser=true]",
-        "[text=\"跳过\"][visibleToUser=true]"
-       ],
-       "actionDelay": 800
-      }
-     ]
-    },
-    {
-     "key": 9,
      "name": "功能类-网页版文件传输助手扫码自动授权",
      "fastQuery": true,
      "matchTime": 10000,
@@ -21924,7 +21887,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "青少年模式",
      "fastQuery": true,
      "matchTime": 20000,
@@ -21957,7 +21920,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "功能类-青少年模式自动点击验证密码",
      "desc": "点击“验证密码”以申请临时访问",
      "matchTime": 10000,
@@ -21991,7 +21954,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "功能类-订阅号-展开更早的消息",
      "rules": [
       {
@@ -22011,7 +21974,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "功能类-开启青少年模式后的每日验证",
      "desc": "点击\"验证密码\"",
      "rules": [
@@ -22024,7 +21987,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "局部广告-订阅号消息-推荐文章",
      "desc": "点击关闭",
      "rules": [
@@ -22046,7 +22009,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "功能类-付款后自动点击完成/返回商家",
      "fastQuery": true,
      "rules": [
@@ -22075,7 +22038,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "功能类-收款后自动[返回]",
      "desc": "已收款,点击左上角退出该界面",
      "rules": [
@@ -22090,7 +22053,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "分段广告-订阅号消息-视频推荐",
      "desc": "点击[X]-点击[不喜欢此类视频]-点击[确定]",
      "activityIds": ".plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity",
@@ -22116,7 +22079,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "功能类-解锁 Windows 微信",
      "desc": "点击[解锁]",
      "rules": [
@@ -22141,7 +22104,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "全屏广告-文档页面-腾讯文档APP弹窗",
      "desc": "点击关闭",
      "rules": [
@@ -22153,7 +22116,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "分段广告-订阅号消息-推荐阅读",
      "desc": "点击关闭",
      "activityIds": ".plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity",
@@ -22172,7 +22135,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "权限提示-权限申请弹窗",
      "desc": "点击取消",
      "matchTime": 10000,
@@ -22190,7 +22153,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "功能类-付款时自动点击[支付]",
      "actionMaximum": 1,
      "rules": [
@@ -22207,7 +22170,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "分段广告-公众号文章内广告",
      "desc": "注意⚠️：该规则有概率误触，请谨慎开启",
      "activityIds": [
@@ -22251,7 +22214,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "功能类-自动点击[查看原视频]",
      "rules": [
       {
@@ -22262,7 +22225,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 24,
      "name": "全屏广告-小程序弹窗广告",
      "desc": "点击关闭",
      "matchTime": 20000,
@@ -22278,7 +22241,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 25,
      "name": "功能类-自动语音转文字",
      "desc": "点击语音旁边的转文字",
      "rules": [
@@ -22294,7 +22257,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 26,
      "name": "功能类-语音/视频通话呼入10秒后自动点击接听",
      "rules": [
       {
@@ -22309,7 +22272,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 27,
      "name": "功能类-点击语音条菜单里的转文字",
      "desc": "点击 长按语音条后弹出的菜单 中的转文字",
      "rules": [
@@ -22325,7 +22288,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 28,
      "name": "功能类-自动接龙",
      "desc": "手动点接龙后点击加号再点击发送",
      "fastQuery": true,
@@ -22345,7 +22308,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 29,
      "name": "功能类-自动点击未读消息（头像右上角为数字）",
      "rules": [
       {
@@ -22356,7 +22319,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 30,
      "name": "功能类-自动允许打开外部应用",
      "desc": "点击允许",
      "rules": [
@@ -22374,7 +22337,7 @@
      ]
     },
     {
-     "key": 32,
+     "key": 31,
      "name": "功能类-文件自动预览",
      "desc": "未下载文件-点击预览",
      "fastQuery": true,
@@ -22388,7 +22351,7 @@
      ]
     },
     {
-     "key": 33,
+     "key": 32,
      "name": "功能类-文件自动app打开",
      "desc": "办公文档点下面第一个(默认)app打开",
      "fastQuery": true,
@@ -22402,7 +22365,7 @@
      ]
     },
     {
-     "key": 34,
+     "key": 33,
      "name": "功能类-自动清缓存",
      "desc": "存储空间页-清理x2-完成⚠️小程序重要数据慎用",
      "actionMaximum": 1,
@@ -22441,7 +22404,7 @@
      ]
     },
     {
-     "key": 35,
+     "key": 34,
      "name": "功能类-快速切换账号",
      "desc": "适合俩账号的使用再多无法确认是否可行",
      "actionMaximum": 2,
@@ -22455,7 +22418,7 @@
      ]
     },
     {
-     "key": 36,
+     "key": 35,
      "name": "功能类-语音通话时自动开[扬声器]",
      "desc": "⚠️ 1分钟内接听有效",
      "rules": [
@@ -22468,7 +22431,7 @@
      ]
     },
     {
-     "key": 37,
+     "key": 36,
      "name": "功能类-Web风险警告[继续访问]",
      "desc": "自动点击继续访问",
      "matchTime": 10000,
@@ -22481,7 +22444,7 @@
      ]
     },
     {
-     "key": 38,
+     "key": 37,
      "name": "通知提示-其他应用打开使用功能须知",
      "desc": "直接确认不墨迹",
      "rules": [
@@ -22493,7 +22456,7 @@
      ]
     },
     {
-     "key": 39,
+     "key": 38,
      "name": "通知提示-暂不开启指纹支付",
      "desc": "支付后出现全屏弹窗=> 点击[暂不开启]",
      "rules": [
@@ -22505,7 +22468,7 @@
      ]
     },
     {
-     "key": 40,
+     "key": 39,
      "name": "功能类-撤回消息自动重新编辑",
      "desc": "只点击一次(切换界面重置次数),日常情况够用",
      "actionMaximum": 1,
@@ -22518,7 +22481,7 @@
      ]
     },
     {
-     "key": 41,
+     "key": 40,
      "name": "其他-支付前[取消]开通免密支付",
      "desc": "支付前,[关掉]默认开通免密支付的开关",
      "actionMaximum": 1,
@@ -22535,7 +22498,7 @@
      ]
     },
     {
-     "key": 42,
+     "key": 41,
      "name": "功能类-付款时点击[使用面容]",
      "desc": "由[输密码]切换到[刷脸]",
      "rules": [
@@ -22550,7 +22513,7 @@
      ]
     },
     {
-     "key": 43,
+     "key": 42,
      "name": "功能类-登录-平板同时登",
      "desc": "自动点击[平板和手机同时登录]",
      "fastQuery": true,
@@ -22566,7 +22529,7 @@
      ]
     },
     {
-     "key": 44,
+     "key": 43,
      "name": "功能类-电脑微信快捷自动登录",
      "fastQuery": true,
      "matchTime": 10000,
@@ -22587,7 +22550,7 @@
      ]
     },
     {
-     "key": 45,
+     "key": 44,
      "name": "功能类-自动领取微信红包",
      "desc": "自动领取私聊红包,群聊红包",
      "fastQuery": true,
@@ -22608,7 +22571,7 @@
      ]
     },
     {
-     "key": 46,
+     "key": 45,
      "name": "功能类-自动选中发送原图",
      "desc": "图片和视频选择器-自动选中底部中间的发送原图",
      "actionMaximum": 1,
@@ -22637,7 +22600,7 @@
      ]
     },
     {
-     "key": 47,
+     "key": 46,
      "name": "功能类-浏览器扫码微信登录自动授权",
      "enable": false,
      "desc": "自动允许使用头像昵称等",
@@ -22655,7 +22618,7 @@
      ]
     },
     {
-     "key": 48,
+     "key": 47,
      "name": "功能类-微信红包自动领取",
      "enable": false,
      "desc": "自动领取私聊红包,群聊红包",
@@ -22683,7 +22646,7 @@
      ]
     },
     {
-     "key": 49,
+     "key": 48,
      "name": "分段广告-订阅号文章广告",
      "desc": "点击下拉框-[关闭此广告]/[不感兴趣]-[与我无关]",
      "enable": false,
@@ -22734,7 +22697,7 @@
      ]
     },
     {
-     "key": 50,
+     "key": 49,
      "name": "分段广告-订阅号文章广告反馈",
      "enable": false,
      "desc": "⚠ 此规则有概率误触。自动点击反馈理由，配合【订阅号文章广告】规则使用",
@@ -22756,28 +22719,7 @@
      ]
     },
     {
-     "key": 51,
-     "name": "全屏广告-微信小程序-开屏广告",
-     "quickFind": true,
-     "matchTime": 10000,
-     "activityIds": [
-      "com.tencent.mm.plugin.appbrand.ui.AppBrandUI",
-      "com.tencent.mm.plugin.appbrand.launching.AppBrandLaunchProxyUI"
-     ],
-     "enable": false,
-     "rules": [
-      {
-       "key": 0,
-       "matches": [
-        "FrameLayout > TextView + FrameLayout > TextView[text=\"广告\"]",
-        "FrameLayout > TextView + FrameLayout > TextView[text=\"跳过\"]"
-       ],
-       "actionDelay": 800
-      }
-     ]
-    },
-    {
-     "key": 52,
+     "key": 50,
      "name": "全屏广告-提瓦特助手小程序-弹窗广告",
      "enable": false,
      "activityIds": "com.tencent.mm.plugin.appbrand.ui.AppBrandUI",
@@ -22799,7 +22741,7 @@
      ]
     },
     {
-     "key": 53,
+     "key": 51,
      "name": "分段广告-小程序-内部广告",
      "enable": false,
      "activityIds": [
@@ -22828,7 +22770,7 @@
      ]
     },
     {
-     "key": 54,
+     "key": 52,
      "name": "全屏广告-小程序-京东购物",
      "enable": false,
      "desc": "低价包邮广告",
@@ -22844,7 +22786,7 @@
      ]
     },
     {
-     "key": 55,
+     "key": 53,
      "name": "功能类-登录自动授权",
      "desc": "微信相关平台扫码登录自动授权",
      "enable": false,
@@ -22906,7 +22848,7 @@
      ]
     },
     {
-     "key": 56,
+     "key": 54,
      "name": "功能类-自动查看原图/原视频",
      "desc": "浏览图片时自动切换至原图模式",
      "enable": false,
@@ -22925,7 +22867,7 @@
      ]
     },
     {
-     "key": 57,
+     "key": 55,
      "name": "全屏广告-小程序部分通用广告",
      "desc": "包括部分开屏广告，弹窗广告等",
      "enable": false,
@@ -22968,7 +22910,7 @@
      ]
     },
     {
-     "key": 58,
+     "key": 56,
      "name": "分段广告-订阅号消息页面广告",
      "desc": "自动点击“x”",
      "enable": false,
@@ -23009,7 +22951,7 @@
      ]
     },
     {
-     "key": 59,
+     "key": 57,
      "name": "功能类-收款付款后自动点击完成/返回",
      "desc": "支付完成后自动点击完成或返回按钮",
      "enable": false,
@@ -23033,7 +22975,7 @@
      ]
     },
     {
-     "key": 60,
+     "key": 58,
      "name": "功能类-付款后自动点击[返回商家]",
      "rules": [
       {
@@ -23044,7 +22986,7 @@
      ]
     },
     {
-     "key": 61,
+     "key": 59,
      "name": "功能类-收付款页面点击[我知道了]",
      "rules": [
       {
@@ -23058,7 +23000,7 @@
      ]
     },
     {
-     "key": 62,
+     "key": 60,
      "name": "功能类-电脑端登录微信时自动确认登录",
      "fastQuery": true,
      "matchTime": 10000,
@@ -23084,7 +23026,7 @@
      ]
     },
     {
-     "key": 63,
+     "key": 61,
      "name": "功能类-网页版文件传输助手扫码后自动打开",
      "fastQuery": true,
      "matchTime": 10000,
@@ -23100,7 +23042,7 @@
      ]
     },
     {
-     "key": 64,
+     "key": 62,
      "name": "其他-小程序广告",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -23179,7 +23121,7 @@
      ]
     },
     {
-     "key": 65,
+     "key": 63,
      "name": "分段广告-订阅号消息页面-推荐阅读",
      "activityIds": "com.tencent.mm.plugin.brandservice.ui.flutter.BizFlutterTLFlutterViewActivity",
      "enable": false,
@@ -23205,7 +23147,7 @@
      ]
     },
     {
-     "key": 66,
+     "key": 64,
      "name": "全屏广告-小程序-弹窗广告",
      "desc": "点击右上角x",
      "enable": false,
@@ -23218,7 +23160,7 @@
      ]
     },
     {
-     "key": 67,
+     "key": 65,
      "name": "青少年模式-视频号-青少年模式弹窗",
      "fastQuery": true,
      "activityIds": "com.tencent.mm.plugin.finder.ui.FinderMultiTaskRouterUI",
@@ -23230,24 +23172,7 @@
      ]
     },
     {
-     "key": 68,
-     "name": "🧩小程序-开屏广告-跳过",
-     "desc": "点击[跳过]",
-     "rules": [
-      {
-       "key": 0,
-       "matches": "TextView[text=\"跳过\"][visibleToUser=true]",
-       "activityIds": [
-        ".plugin.appbrand.ui.AppBrandUI",
-        ".plugin.appbrand.ui.AppBrandPluginUI",
-        ".plugin.appbrand.launching.AppBrandLaunchProxyUI"
-       ],
-       "actionCd": 200
-      }
-     ]
-    },
-    {
-     "key": 69,
+     "key": 66,
      "name": "🧩小程序-看完30s广告-x掉",
      "desc": "(⚠️偶尔失效,gkd捉不到广告节点) ①已完成 ②已获得",
      "fastQuery": true,
@@ -23297,7 +23222,7 @@
      ]
     },
     {
-     "key": 70,
+     "key": 67,
      "name": "🧩抖快-剪贴板弹窗-自动解析",
      "desc": "检测到链接地址-点击[解析]",
      "rules": [
@@ -23309,7 +23234,7 @@
      ]
     },
     {
-     "key": 71,
+     "key": 68,
      "name": "🧩抖快-消息提示-确定",
      "desc": "弹窗-点击[确定/看广告/重试]",
      "rules": [
@@ -23321,7 +23246,7 @@
      ]
     },
     {
-     "key": 72,
+     "key": 69,
      "name": "功能类-长按后[保存图片]",
      "desc": "🧩抖快小程序内",
      "rules": [
@@ -23333,7 +23258,7 @@
      ]
     },
     {
-     "key": 73,
+     "key": 70,
      "name": "功能类-自动抢红包🧧",
      "desc": "需进聊天界面才会点击别人发的[红包],蹲抢之前建议进开发者选项关闭那3个动画",
      "fastQuery": true,
@@ -23348,7 +23273,7 @@
      ]
     },
     {
-     "key": 74,
+     "key": 71,
      "name": "分段广告-视频号评论区内广告",
      "desc": "⚠️有概率误触",
      "fastQuery": true,
@@ -23382,7 +23307,7 @@
      ]
     },
     {
-     "key": 75,
+     "key": 72,
      "name": "功能类-自动拨打1次视频通话",
      "desc": "(⚠️慎用)依次点击 ①右下角⊕号 ②视频通话 ③选择视频通话",
      "resetMatch": "app",
@@ -23402,6 +23327,81 @@
        "matches": "@[clickable=true] >3 [getChild(0).name$=\"ImageView\"] + [text=\"视频通话\"]",
        "actionMaximum": 2,
        "actionDelay": 1500
+      }
+     ]
+    },
+    {
+     "key": 73,
+     "name": "启动页-跳过-微信小程序",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "forcedTime": 10000,
+     "priorityTime": 10000,
+     "activityIds": [
+      ".plugin.appbrand.ui.AppBrandUI",
+      ".plugin.appbrand.launching.AppBrandLaunchProxyUI",
+      ".plugin.appbrand.ui.AppBrandPluginUI"
+     ],
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": [
+        "[text=\"广告\" || text=\"廣告\"][visibleToUser=true]",
+        "[text=\"跳过\" || text=\"跳過\"][visibleToUser=true]"
+       ],
+       "actionDelay": 800
+      },
+      {
+       "key": 1,
+       "matches": "@TextView[text*=\"跳过\"][text.length<10][height<150] <<(25-n) FrameLayout[childCount=2] <(1,2) * < [id=\"android:id/content\"]",
+       "actionCd": 500
+      },
+      {
+       "key": 2,
+       "matches": [
+        "[text=\"广告\"][visibleToUser=true]",
+        "[text=\"跳过\"][visibleToUser=true]"
+       ],
+       "actionDelay": 800
+      }
+     ]
+    },
+    {
+     "key": 74,
+     "name": "全屏广告-微信小程序-启动页-跳过",
+     "quickFind": true,
+     "matchTime": 10000,
+     "activityIds": [
+      "com.tencent.mm.plugin.appbrand.ui.AppBrandUI",
+      "com.tencent.mm.plugin.appbrand.launching.AppBrandLaunchProxyUI"
+     ],
+     "enable": false,
+     "rules": [
+      {
+       "key": 0,
+       "matches": [
+        "FrameLayout > TextView + FrameLayout > TextView[text=\"广告\"]",
+        "FrameLayout > TextView + FrameLayout > TextView[text=\"跳过\"]"
+       ],
+       "actionDelay": 800
+      }
+     ]
+    },
+    {
+     "key": 75,
+     "name": "🧩小程序-启动页-跳过-跳过",
+     "desc": "点击[跳过]",
+     "rules": [
+      {
+       "key": 0,
+       "matches": "TextView[text=\"跳过\"][visibleToUser=true]",
+       "activityIds": [
+        ".plugin.appbrand.ui.AppBrandUI",
+        ".plugin.appbrand.ui.AppBrandPluginUI",
+        ".plugin.appbrand.launching.AppBrandLaunchProxyUI"
+       ],
+       "actionCd": 200
       }
      ]
     }
@@ -23795,7 +23795,67 @@
     },
     {
      "key": 19,
-     "name": "开屏广告",
+     "name": "通知提示",
+     "desc": "取消推送通知",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[id=\"com.ximalaya.ting.android:id/cancel_btn\"]"
+      }
+     ]
+    },
+    {
+     "key": 20,
+     "name": "分段广告-首页-推荐列表广告",
+     "desc": "点击关闭-选择原因",
+     "activityIds": [
+      "com.ximalaya.ting.android.host.activity.MainActivity",
+      "com.ximalaya.ting.android.adsdk.view.DislikeDialog.DislikeBottomDialog"
+     ],
+     "enable": false,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[text=\"直接关闭\"][text.length<=5]"
+      }
+     ]
+    },
+    {
+     "key": 21,
+     "name": "全屏广告-体验会员广告",
+     "exampleUrls": "https://m.gkd.li/6328439/ea870e6f-07c9-4167-ab62-03e52838110b",
+     "snapshotUrls": "https://i.gkd.li/i/13546642",
+     "enable": false,
+     "rules": [
+      "[id=\"com.ximalaya.ting.android:id/main_iv_close\"]"
+     ]
+    },
+    {
+     "key": 22,
+     "name": "全屏广告-开屏弹窗页",
+     "activityIds": [
+      ".host.activity.SplashAdActivity"
+     ],
+     "matchTime": 10000,
+     "actionMaximum": 2,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[vid=\"main_iv_dislike\"][visibleToUser=true]"
+      },
+      {
+       "key": 1,
+       "matches": "[vid=\"main_iv_close\"][visibleToUser=true]"
+      }
+     ]
+    },
+    {
+     "key": 23,
+     "name": "启动页-跳过",
      "activityIds": [
       ".host.activity.MainActivity",
       ".host.activity.WelComeActivity"
@@ -23843,49 +23903,8 @@
      ]
     },
     {
-     "key": 20,
-     "name": "通知提示",
-     "desc": "取消推送通知",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[id=\"com.ximalaya.ting.android:id/cancel_btn\"]"
-      }
-     ]
-    },
-    {
-     "key": 21,
-     "name": "分段广告-首页-推荐列表广告",
-     "desc": "点击关闭-选择原因",
-     "activityIds": [
-      "com.ximalaya.ting.android.host.activity.MainActivity",
-      "com.ximalaya.ting.android.adsdk.view.DislikeDialog.DislikeBottomDialog"
-     ],
-     "enable": false,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[text=\"直接关闭\"][text.length<=5]"
-      }
-     ]
-    },
-    {
-     "key": 22,
-     "name": "全屏广告-体验会员广告",
-     "exampleUrls": "https://m.gkd.li/6328439/ea870e6f-07c9-4167-ab62-03e52838110b",
-     "snapshotUrls": "https://i.gkd.li/i/13546642",
-     "enable": false,
-     "rules": [
-      "[id=\"com.ximalaya.ting.android:id/main_iv_close\"]"
-     ]
-    },
-    {
-     "key": 23,
-     "name": "开屏广告-延迟兜底",
+     "key": 24,
+     "name": "启动页-跳过-延迟兜底",
      "matchTime": 20000,
      "actionMaximum": 2,
      "resetMatch": "app",
@@ -23898,8 +23917,8 @@
      ]
     },
     {
-     "key": 24,
-     "name": "开屏广告-文本兜底",
+     "key": 25,
+     "name": "启动页-跳过-文本兜底",
      "matchTime": 25000,
      "actionMaximum": 3,
      "resetMatch": "app",
@@ -23909,25 +23928,6 @@
       "[desc*=\"跳过\"][desc.length<=10][visibleToUser=true]",
       "@[text*=\"跳过\"][text.length<=10][visibleToUser=true]",
       "@[desc*=\"跳过\"][desc.length<=10][visibleToUser=true]"
-     ]
-    },
-    {
-     "key": 25,
-     "name": "全屏广告-开屏弹窗页",
-     "activityIds": [
-      ".host.activity.SplashAdActivity"
-     ],
-     "matchTime": 10000,
-     "actionMaximum": 2,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[vid=\"main_iv_dislike\"][visibleToUser=true]"
-      },
-      {
-       "key": 1,
-       "matches": "[vid=\"main_iv_close\"][visibleToUser=true]"
-      }
      ]
     }
    ]
@@ -24194,22 +24194,6 @@
     },
     {
      "key": 11,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[text*=\"跳过\"][vid=\"splash_ad_close\"][visibleToUser=true]"
-      }
-     ]
-    },
-    {
-     "key": 12,
      "name": "通知提示-开启个性化",
      "desc": "关闭开启个性化提示",
      "ignoreGlobalGroupMatch": true,
@@ -24224,7 +24208,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "功能类-自动查看原图",
      "desc": "浏览图片时自动切换至原图模式",
      "enable": false,
@@ -24240,7 +24224,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "全屏广告-红包弹窗",
      "desc": "点击关闭",
      "matchTime": 10000,
@@ -24255,7 +24239,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "分段广告-搜索结果页广告",
      "rules": [
       {
@@ -24276,7 +24260,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "分段广告-搜索页面广告",
      "fastQuery": true,
      "activityIds": [
@@ -24298,7 +24282,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "功能类-闲鱼币",
      "activityIds": ".webview.WebHybridActivity",
      "enable": false,
@@ -24321,7 +24305,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "功能类-背包使用道具",
      "activityIds": ".webview.WebHybridActivity",
      "enable": false,
@@ -24346,7 +24330,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "功能类-扱骰子寻宝",
      "fastQuery": true,
      "activityIds": ".webview.WebHybridActivity",
@@ -24380,7 +24364,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "全屏广告-弹窗广告",
      "desc": "点击关闭",
      "rules": [
@@ -24388,6 +24372,22 @@
        "key": 0,
        "matches": "* > Image[text$=\"tps-96-96\"]",
        "activityIds": ".maincontainer.activity.MainActivity"
+      }
+     ]
+    },
+    {
+     "key": 20,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[text*=\"跳过\"][vid=\"splash_ad_close\"][visibleToUser=true]"
       }
      ]
     }
@@ -24399,40 +24399,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "actionMaximumKey": 0,
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "[text*=\"跳过\" || text^=\"Skip Ad\"][text.length<10][!(vid=\"tv_user_name\")][visibleToUser=true]",
-       "excludeActivityIds": [
-        "com.xingin.alioth.search.GlobalSearchActivity",
-        "com.xingin.growth.ob.FloatingObPageActivity",
-        "com.xingin.matrix.notedetail.NoteDetailActivity",
-        "com.xingin.matrix.detail.activity.DetailFeedActivity"
-       ],
-       "excludeMatches": "[text=\"首页\" || text=\"选择兴趣推荐更精准\" || text=\"相关搜索\"][visibleToUser=true]"
-      },
-      {
-       "key": 1,
-       "matches": "[vid=\"splash_count_down_view\"]"
-      },
-      {
-       "key": 2,
-       "matches": "[text*=\"跳过\"][text.length<10][visibleToUser=true]",
-       "excludeActivityIds": "com.xingin.alioth.search.GlobalSearchActivity",
-       "excludeMatches": "[text=\"首页\"][visibleToUser=true]"
-      }
-     ]
-    },
-    {
-     "key": 1,
      "name": "权限提示-通知权限",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -24466,7 +24432,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "更新提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -24490,7 +24456,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "分段广告-信息流广告",
      "desc": "①长按[赞助/广告]卡片 ②点击[不喜欢]",
      "fastQuery": true,
@@ -24519,7 +24485,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "全屏广告-优惠券弹窗",
      "rules": [
       {
@@ -24530,7 +24496,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "评价提示-评分弹窗",
      "desc": "返回关闭弹窗",
      "fastQuery": true,
@@ -24547,7 +24513,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "功能类-评论区-自动展开回复",
      "desc": "自动展开x条回复,更多展开在下面",
      "rules": [
@@ -24562,7 +24528,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "局部广告-你可能感兴趣的人",
      "desc": "点击[关闭]",
      "rules": [
@@ -24574,7 +24540,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "局部广告-首页信息流中推荐博主",
      "desc": "x掉 (关注xx的人也关注TA)",
      "rules": [
@@ -24586,7 +24552,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "局部广告-直播间右下角卡片",
      "rules": [
       {
@@ -24597,7 +24563,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "功能类-自动倍速⏩x0.75⚠️五选一",
      "desc": "适合观看细节场景需求",
      "fastQuery": true,
@@ -24628,7 +24594,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "功能类-自动倍速⏩x1.25⚠️五选一",
      "desc": "适合日常效率需求",
      "fastQuery": true,
@@ -24643,7 +24609,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "功能类-自动倍速⏩x1.5⚠️五选一",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -24657,7 +24623,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "功能类-自动倍速⏩x2.0⚠️五选一",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -24671,7 +24637,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "功能类-自动倍速⏩x3.0⚠️五选一",
      "desc": "Max效率需求",
      "fastQuery": true,
@@ -24686,7 +24652,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "分段广告-直播卡片Ad",
      "desc": "长按\"直播中\"标识的卡片-点\"不喜欢\"",
      "fastQuery": true,
@@ -24707,7 +24673,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "功能类-设备登入自动确认",
      "rules": [
       {
@@ -24718,7 +24684,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "功能类-评论区-展开更多回复",
      "desc": "自动展开更多回复",
      "rules": [
@@ -24733,7 +24699,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "功能类-自动[翻译]评论",
      "desc": "⚠️上滑太快可能有误触[收藏]情况",
      "rules": [
@@ -24754,7 +24720,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "功能类-自动关闭截屏弹窗",
      "desc": "点击x掉",
      "rules": [
@@ -24769,7 +24735,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "权限提示-定位权限",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -24785,7 +24751,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "局部广告-直播间各种卡片",
      "activityIds": "com.xingin.alpha.audience.v2.AlphaAudienceActivityV2",
      "rules": [
@@ -24796,7 +24762,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "更新弹窗",
      "quickFind": true,
      "actionMaximum": 1,
@@ -24815,7 +24781,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "评价提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -24836,7 +24802,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "功能类-分享时自动[复制链接]",
      "desc": "复制到wx抖快小程序解析,可无水印下载",
      "rules": [
@@ -24844,6 +24810,40 @@
        "key": 0,
        "matches": "@[clickable=true] >(1,2) ImageView + [text=\"复制链接\"]",
        "activityIds": "com.xingin.matrix.notedetail.NoteDetailActivity"
+      }
+     ]
+    },
+    {
+     "key": 24,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "app",
+     "actionMaximumKey": 0,
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "[text*=\"跳过\" || text^=\"Skip Ad\"][text.length<10][!(vid=\"tv_user_name\")][visibleToUser=true]",
+       "excludeActivityIds": [
+        "com.xingin.alioth.search.GlobalSearchActivity",
+        "com.xingin.growth.ob.FloatingObPageActivity",
+        "com.xingin.matrix.notedetail.NoteDetailActivity",
+        "com.xingin.matrix.detail.activity.DetailFeedActivity"
+       ],
+       "excludeMatches": "[text=\"首页\" || text=\"选择兴趣推荐更精准\" || text=\"相关搜索\"][visibleToUser=true]"
+      },
+      {
+       "key": 1,
+       "matches": "[vid=\"splash_count_down_view\"]"
+      },
+      {
+       "key": 2,
+       "matches": "[text*=\"跳过\"][text.length<10][visibleToUser=true]",
+       "excludeActivityIds": "com.xingin.alioth.search.GlobalSearchActivity",
+       "excludeMatches": "[text=\"首页\"][visibleToUser=true]"
       }
      ]
     }
@@ -25334,32 +25334,6 @@
     },
     {
      "key": 13,
-     "name": "开屏广告-小程序开屏广告",
-     "desc": "①点击[跳过] ②坐标点击[关闭]",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "resetMatch": "match",
-     "priorityTime": 10000,
-     "activityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$",
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "@View[id=null][text=null][childCount=0][visibleToUser=true] < ViewGroup[id=null][text=null][childCount=1][index=parent.childCount.minus(1)] <(5+n) ViewGroup <2 ViewGroup < ViewGroup < LinearLayout < RelativeLayout <(1,2) [id=\"android:id/content\"]"
-      },
-      {
-       "key": 1,
-       "matches": "View[width=getPrev(5).width] - @ViewGroup[childCount=1][height<150][getChild(0).name$=\".View\"][visibleToUser=true] < [childCount>3] < ViewGroup < LinearLayout < RelativeLayout <2 [id=\"android:id/content\"][childCount=2]",
-       "position": {
-        "left": "width * 0.2490",
-        "top": "width * 0.0435"
-       }
-      }
-     ]
-    },
-    {
-     "key": 14,
      "name": "功能类-自动授权登录",
      "rules": [
       {
@@ -25373,7 +25347,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "局部广告-直播悬浮窗",
      "desc": "点击关闭",
      "activityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity",
@@ -25403,7 +25377,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "功能类-余额宝转出自动勾选[短期不再提示]",
      "actionMaximum": 1,
      "rules": [
@@ -25419,7 +25393,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "功能类-自动领取会员积分",
      "desc": "点击[全部领取]",
      "rules": [
@@ -25432,7 +25406,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "功能类-无法访问时点击[返回]",
      "desc": "访问被拒绝/人气太旺啦",
      "rules": [
@@ -25478,7 +25452,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "其他-滑动验证时返回",
      "rules": [
       {
@@ -25490,7 +25464,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "其他-开通刷脸支付弹窗",
      "desc": "点击关闭",
      "rules": [
@@ -25505,7 +25479,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "功能类-确认清理已选中的缓存",
      "rules": [
       {
@@ -25519,7 +25493,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "局部广告-底部横幅广告",
      "fastQuery": true,
      "activityIds": ".AlipayLogin",
@@ -25535,7 +25509,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "功能类-小游戏申请发消息-拒绝",
      "desc": "①保持以上选择 ②点击[取消] ③直接拒绝",
      "fastQuery": true,
@@ -25559,7 +25533,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "青少年模式",
      "rules": [
       {
@@ -25572,7 +25546,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 24,
      "name": "更新提示-关闭花呗升级弹窗",
      "enable": false,
      "actionMaximum": 1,
@@ -25605,7 +25579,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 25,
      "name": "定位提示-请求定位权限弹窗",
      "enable": false,
      "quickFind": true,
@@ -25616,7 +25590,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 26,
      "name": "通知提示-请求通知弹窗",
      "actionMaximum": 1,
      "resetMatch": "app",
@@ -25631,7 +25605,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 27,
      "name": "小程序-12306",
      "activityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity",
      "enable": false,
@@ -25652,7 +25626,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 28,
      "name": "全屏广告-设置支付宝小组件",
      "desc": "关闭支付宝小组件设置提示和推荐",
      "enable": false,
@@ -25670,7 +25644,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 29,
      "name": "通知提示-关闭花呗,借呗,还款升级,推荐等弹窗",
      "desc": "关闭支付成功后的升级、开通、推荐等弹窗",
      "enable": false,
@@ -25691,7 +25665,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 30,
      "name": "更新提示",
      "desc": "关闭应用更新提示弹窗",
      "enable": false,
@@ -25729,7 +25703,7 @@
      ]
     },
     {
-     "key": 32,
+     "key": 31,
      "name": "全屏广告-花呗升级弹窗",
      "actionMaximum": 1,
      "rules": [
@@ -25747,7 +25721,7 @@
      ]
     },
     {
-     "key": 33,
+     "key": 32,
      "name": "定位提示",
      "fastQuery": true,
      "actionMaximum": 1,
@@ -25761,7 +25735,7 @@
      ]
     },
     {
-     "key": 34,
+     "key": 33,
      "name": "通知提示",
      "fastQuery": true,
      "rules": [
@@ -25779,7 +25753,7 @@
      ]
     },
     {
-     "key": 35,
+     "key": 34,
      "name": "全屏广告-\"下次支付用花呗\"弹窗",
      "desc": "点击\"30天不再提醒\"",
      "rules": [
@@ -25794,7 +25768,7 @@
      ]
     },
     {
-     "key": 36,
+     "key": 35,
      "name": "📢说明",
      "desc": "(点击查看详情) 🔵目前在本人用的支付宝版本有两个: 🔸v10.8.66.8000 🔸v10.8.56.2300 ,如果你用其他版本的支付宝,估计有些规则不生效,如遇失效或误触请截取快照拿到github反馈. 🔵另外,这些规则大都是在模块(sen、芝麻糊、芝麻粒-tk等)不做这些任务的时候,用gkd来减少手动操作的,如果模块能做的任务,请关掉这些任务对应的gkd规则,开多了会费电. ",
      "enable": false,
@@ -25805,7 +25779,7 @@
      ]
     },
     {
-     "key": 37,
+     "key": 36,
      "name": "🌲🐤小组件弹窗-x掉",
      "desc": "恭喜获得小组件优先体验权",
      "rules": [
@@ -25818,7 +25792,7 @@
      ]
     },
     {
-     "key": 38,
+     "key": 37,
      "name": "🌲🐤弹窗-[确认兑换]物品",
      "desc": "用 ①活力值 ②乐园币 ③🐤抽抽乐2 兑换物品; 碎片不足/达上限时[x]掉",
      "enable": false,
@@ -25842,7 +25816,7 @@
      ]
     },
     {
-     "key": 39,
+     "key": 38,
      "name": "🌲🐤-抽抽乐[确认兑换]抽奖机会",
      "desc": "用 ①活力值 ②饲料 兑换抽奖机会",
      "enable": false,
@@ -25856,7 +25830,7 @@
      ]
     },
     {
-     "key": 40,
+     "key": 39,
      "name": "🐤养鸡-好友-种麦子-确认",
      "desc": "去好友家种麦子-自动确认",
      "enable": false,
@@ -25872,7 +25846,7 @@
      ]
     },
     {
-     "key": 41,
+     "key": 40,
      "name": "🐤养鸡-乐园🎈-开宝箱",
      "desc": "乐园弹窗->点击 ①开宝箱 ②x掉",
      "fastQuery": true,
@@ -25904,7 +25878,7 @@
      ]
     },
     {
-     "key": 42,
+     "key": 41,
      "name": "🐤养鸡-家庭👪-弹窗-确认",
      "desc": "①早安 ③顶梁柱or请客 ④喂食 ⑤睡觉",
      "enable": false,
@@ -25938,7 +25912,7 @@
      ]
     },
     {
-     "key": 43,
+     "key": 42,
      "name": "🐤养鸡-家庭👪-去捐步",
      "desc": "①去捐步 ②立即捐步 ③知道了(返回键) ④x掉",
      "order": 2,
@@ -25979,7 +25953,7 @@
      ]
     },
     {
-     "key": 44,
+     "key": 43,
      "name": "🐤养鸡-领饲料-已满-知道了",
      "desc": "饲料袋已满 弹窗->点击知道了",
      "rules": [
@@ -25994,7 +25968,7 @@
      ]
     },
     {
-     "key": 45,
+     "key": 44,
      "name": "🌲森林-真爱树-攒能量",
      "desc": "真爱树弹窗->点击[攒能量](仅1次)",
      "rules": [
@@ -26009,7 +25983,7 @@
      ]
     },
     {
-     "key": 46,
+     "key": 45,
      "name": "🌲森林-好友页-浇水弹窗-送给ta",
      "desc": "自动确认浇水(⚠️开启前请先设好浇多少g)",
      "enable": false,
@@ -26025,7 +25999,7 @@
      ]
     },
     {
-     "key": 47,
+     "key": 46,
      "name": "🌲森林-集市-完成任务-领取",
      "desc": "天猫集市任务-领15g能量",
      "enable": false,
@@ -26041,7 +26015,7 @@
      ]
     },
     {
-     "key": 48,
+     "key": 47,
      "name": "🌲森林-集市-弹窗-x掉",
      "desc": "①首购红包 ②膨胀红包 ③专享补贴,添加首页 ④天猫年货节",
      "fastQuery": true,
@@ -26081,7 +26055,7 @@
      ]
     },
     {
-     "key": 49,
+     "key": 48,
      "name": "🌲森林-弹窗-x掉",
      "desc": "①能量攻略 ②新抽抽乐 ③活力值助力 ④种第1棵树 ⑤证书 ⑥真爱奖励",
      "fastQuery": true,
@@ -26112,7 +26086,7 @@
      ]
     },
     {
-     "key": 50,
+     "key": 49,
      "name": "⛪新村-任务已完成-自动领取",
      "desc": "该任务已完成->点击[领取]",
      "rules": [
@@ -26125,7 +26099,7 @@
      ]
     },
     {
-     "key": 51,
+     "key": 50,
      "name": "⛪新村-已玩15s小游戏",
      "desc": "产速奖励已发放, 点击右上角[x]掉小游戏",
      "rules": [
@@ -26139,7 +26113,7 @@
      ]
     },
     {
-     "key": 52,
+     "key": 51,
      "name": "⛪新村-成功出摊-返回",
      "desc": "随机摆摊成功-返回新村",
      "rules": [
@@ -26152,7 +26126,7 @@
      ]
     },
     {
-     "key": 53,
+     "key": 52,
      "name": "🌾农场-施肥-丰收礼包-领取",
      "desc": "①点击[立即领肥] ②弹窗-点击[立即领取]",
      "fastQuery": true,
@@ -26171,7 +26145,7 @@
      ]
     },
     {
-     "key": 54,
+     "key": 53,
      "name": "🎮小游戏-弹窗",
      "desc": "⑦x掉小浮窗 ⑧x掉活动弹窗 ⑨游戏更新-确定",
      "fastQuery": true,
@@ -26206,7 +26180,7 @@
      ]
     },
     {
-     "key": 55,
+     "key": 54,
      "name": "🎮小游戏-半自动浏览15s/30s广告",
      "desc": "①等待手动点进子广告(看示例图) ②15s/30s后[退出]广告页 ③坐标点击右上角[关闭]",
      "fastQuery": true,
@@ -26269,7 +26243,7 @@
      ]
     },
     {
-     "key": 56,
+     "key": 55,
      "name": "🙋‍♂️扫森林码加好友-辅助①",
      "desc": "扫出森林主页->点击 加好友",
      "enable": false,
@@ -26296,7 +26270,7 @@
      ]
     },
     {
-     "key": 57,
+     "key": 56,
      "name": "🙋‍♂️加好友-辅助②",
      "desc": "点击 ①加好友 ②x掉捎话弹窗 ③返回键",
      "fastQuery": true,
@@ -26328,7 +26302,7 @@
      ]
     },
     {
-     "key": 58,
+     "key": 57,
      "name": "弹窗-当前应用要打开zfb",
      "desc": "点击 打开",
      "enable": false,
@@ -26341,7 +26315,7 @@
      ]
     },
     {
-     "key": 59,
+     "key": 58,
      "name": "功能类-转账完自动[回首页]",
      "desc": "转账成功后点击右上角[回首页]",
      "enable": false,
@@ -26357,7 +26331,7 @@
      ]
     },
     {
-     "key": 60,
+     "key": 59,
      "name": "其它-[退出]中转页",
      "desc": "在别的 界面/app 做完任务后切回支付宝中转页",
      "fastQuery": true,
@@ -26393,7 +26367,7 @@
      ]
     },
     {
-     "key": 61,
+     "key": 60,
      "name": "其他-自动[退出]账号绑定",
      "desc": "新村跳转一淘app任务, 该手机号的tb账号被冻结时用",
      "enable": false,
@@ -26408,7 +26382,7 @@
      ]
     },
     {
-     "key": 62,
+     "key": 61,
      "name": "功能类-多选时自动[勾选]垃圾消息",
      "desc": "关键词:[送你/请你/有AI传话/你的小鸡]",
      "enable": false,
@@ -26422,7 +26396,7 @@
      ]
     },
     {
-     "key": 63,
+     "key": 62,
      "name": "持续-全屏广告-弹窗广告",
      "enable": false,
      "desc": "点击X",
@@ -26431,6 +26405,32 @@
        "key": 0,
        "matches": "WebView > View > View > View > View > @TextView[clickable=true][visibleToUser=true][text=\"\"] <<n [id=\"com.alipay.mobile.nebula:id/h5_pc_container\"]",
        "activityIds": "com.alipay.mobile.nebulax.integration.mpaas.activity.NebulaActivity$Main"
+      }
+     ]
+    },
+    {
+     "key": 63,
+     "name": "启动页-跳过-小程序启动页-跳过",
+     "desc": "①点击[跳过] ②坐标点击[关闭]",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "resetMatch": "match",
+     "priorityTime": 10000,
+     "activityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$",
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "@View[id=null][text=null][childCount=0][visibleToUser=true] < ViewGroup[id=null][text=null][childCount=1][index=parent.childCount.minus(1)] <(5+n) ViewGroup <2 ViewGroup < ViewGroup < LinearLayout < RelativeLayout <(1,2) [id=\"android:id/content\"]"
+      },
+      {
+       "key": 1,
+       "matches": "View[width=getPrev(5).width] - @ViewGroup[childCount=1][height<150][getChild(0).name$=\".View\"][visibleToUser=true] < [childCount>3] < ViewGroup < LinearLayout < RelativeLayout <2 [id=\"android:id/content\"][childCount=2]",
+       "position": {
+        "left": "width * 0.2490",
+        "top": "width * 0.0435"
+       }
       }
      ]
     }
@@ -26442,37 +26442,6 @@
    "groups": [
     {
      "key": 0,
-     "name": "开屏广告",
-     "fastQuery": true,
-     "matchTime": 10000,
-     "actionMaximum": 1,
-     "actionMaximumKey": 0,
-     "resetMatch": "app",
-     "priorityTime": 10000,
-     "order": -10,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "([vid=\"btn_skip\"][visibleToUser=true]) || ([text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true])",
-       "excludeActivityIds": [
-        ".app.SearchActivity",
-        ".comment.ui.activity.CommentListActivity",
-        ".feature.short_container_feature.ui.ShortContainerHostActivity"
-       ]
-      },
-      {
-       "key": 1,
-       "matches": "TextView[width<114 && height<67] - @View[clickable=true][visibleToUser=true][width<135] <3 FrameLayout[childCount=4][getChild(1).getChild(0).childCount=3] <2 FrameLayout[childCount=2][getChild(0).width=0] < [vid=\"show_layout\"]"
-      },
-      {
-       "key": 2,
-       "matches": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]"
-      },
-      "TextView[id=\"com.zhihu.android:id/btn_skip\"]"
-     ]
-    },
-    {
-     "key": 1,
      "name": "分段广告-信息流广告",
      "desc": "点击关闭-点击内容不感兴趣",
      "fastQuery": true,
@@ -26540,7 +26509,7 @@
      ]
     },
     {
-     "key": 2,
+     "key": 1,
      "name": "权限提示-通知权限",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -26562,7 +26531,7 @@
      ]
     },
     {
-     "key": 3,
+     "key": 2,
      "name": "全屏广告-弹窗广告",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -26601,7 +26570,7 @@
      ]
     },
     {
-     "key": 4,
+     "key": 3,
      "name": "局部广告-卡片广告",
      "desc": "点击关闭",
      "rules": [
@@ -26626,7 +26595,7 @@
      ]
     },
     {
-     "key": 5,
+     "key": 4,
      "name": "局部广告-悬浮广告",
      "desc": "关闭首页、发现页等位置的悬浮广告和关注提示",
      "enable": false,
@@ -26671,7 +26640,7 @@
      ]
     },
     {
-     "key": 6,
+     "key": 5,
      "name": "更新提示",
      "matchTime": 10000,
      "fastQuery": true,
@@ -26699,7 +26668,7 @@
      ]
     },
     {
-     "key": 7,
+     "key": 6,
      "name": "功能类-热榜页自动点击[展开更多]",
      "rules": [
       {
@@ -26710,7 +26679,7 @@
      ]
     },
     {
-     "key": 8,
+     "key": 7,
      "name": "功能类-自动展开回答",
      "desc": "自动点击展开",
      "rules": [
@@ -26732,7 +26701,7 @@
      ]
     },
     {
-     "key": 9,
+     "key": 8,
      "name": "评价提示-评论区氛围评价卡片",
      "desc": "点击关闭",
      "actionMaximum": 1,
@@ -26745,7 +26714,7 @@
      ]
     },
     {
-     "key": 10,
+     "key": 9,
      "name": "关闭广告原因",
      "desc": "点击 关闭广告按钮 之后出现的选择原因",
      "activityIds": "com.zhihu.android.ContentActivity",
@@ -26756,7 +26725,7 @@
      ]
     },
     {
-     "key": 11,
+     "key": 10,
      "name": "关闭推荐",
      "desc": "关闭回答底部其他回答",
      "activityIds": "com.zhihu.android.mix.activity.ContentMixProfileActivity",
@@ -26766,7 +26735,7 @@
      ]
     },
     {
-     "key": 12,
+     "key": 11,
      "name": "分段广告-推荐页广告卡片",
      "desc": "赚稿费广告卡片,盐选推荐广告,知乎学课堂,汽车广告",
      "enable": false,
@@ -26789,7 +26758,7 @@
      ]
     },
     {
-     "key": 13,
+     "key": 12,
      "name": "分段广告-问题-回答列表-卡片广告",
      "enable": false,
      "rules": [
@@ -26814,7 +26783,7 @@
      ]
     },
     {
-     "key": 14,
+     "key": 13,
      "name": "回答底部评论顶部的任意广告推荐",
      "activityIds": [
       "com.zhihu.android.mixshortcontainer.MixShortContainerActivity",
@@ -26864,7 +26833,7 @@
      ]
     },
     {
-     "key": 15,
+     "key": 14,
      "name": "关闭首页广告",
      "activityIds": "com.zhihu.android.app.ui.activity.AdAlphaVideoActivity",
      "enable": false,
@@ -26873,7 +26842,7 @@
      ]
     },
     {
-     "key": 16,
+     "key": 15,
      "name": "推荐页-顶部广告",
      "activityIds": "com.zhihu.android.app.ui.activity.MainActivity",
      "enable": false,
@@ -26882,7 +26851,7 @@
      ]
     },
     {
-     "key": 17,
+     "key": 16,
      "name": "推送通知弹窗",
      "enable": false,
      "desc": "推送通知弹窗-点击x按钮",
@@ -26895,7 +26864,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 17,
      "name": "会员页面-月卡红包",
      "enable": false,
      "activityIds": "com.zhihu.android.app.ui.activity.MainActivity",
@@ -26907,7 +26876,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 18,
      "name": "全屏广告-广告弹窗",
      "desc": "关闭会员页、首页等位置的各类广告弹窗",
      "enable": false,
@@ -26932,7 +26901,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 19,
      "name": "局部广告-回答底部广告",
      "desc": "关闭回答底部的推广内容和热度提示",
      "activityIds": [
@@ -26951,7 +26920,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 20,
      "name": "功能类-自动授权",
      "desc": "自动确认知乎扫码登录的授权请求",
      "enable": false,
@@ -26964,7 +26933,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 21,
      "name": "局部广告-评论区卡片广告",
      "desc": "点击关闭",
      "enable": false,
@@ -26978,7 +26947,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 22,
      "name": "通知提示",
      "desc": "点击关闭",
      "fastQuery": true,
@@ -26996,7 +26965,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 23,
      "name": "权限提示-热点通知权限",
      "rules": [
       {
@@ -27004,6 +26973,37 @@
        "matches": "[text=\"开启热点消息推送通知\"] - ImageView[vid=\"btn_close\"][clickable=true]",
        "activityIds": ".app.ui.activity.MainActivity"
       }
+     ]
+    },
+    {
+     "key": 24,
+     "name": "启动页-跳过",
+     "fastQuery": true,
+     "matchTime": 10000,
+     "actionMaximum": 1,
+     "actionMaximumKey": 0,
+     "resetMatch": "app",
+     "priorityTime": 10000,
+     "order": -10,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "([vid=\"btn_skip\"][visibleToUser=true]) || ([text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true])",
+       "excludeActivityIds": [
+        ".app.SearchActivity",
+        ".comment.ui.activity.CommentListActivity",
+        ".feature.short_container_feature.ui.ShortContainerHostActivity"
+       ]
+      },
+      {
+       "key": 1,
+       "matches": "TextView[width<114 && height<67] - @View[clickable=true][visibleToUser=true][width<135] <3 FrameLayout[childCount=4][getChild(1).getChild(0).childCount=3] <2 FrameLayout[childCount=2][getChild(0).width=0] < [vid=\"show_layout\"]"
+      },
+      {
+       "key": 2,
+       "matches": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]"
+      },
+      "TextView[id=\"com.zhihu.android:id/btn_skip\"]"
      ]
     }
    ]
