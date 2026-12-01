@@ -1,5 +1,4 @@
 name: build-subscription
-
 on:
   schedule:
     - cron: '0 16 * * *'
@@ -9,14 +8,11 @@ on:
     paths:
       - 'scripts/**'
       - '.github/workflows/**'
-
 permissions:
   contents: write
-
 concurrency:
   group: build-subscription
   cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,6 +23,10 @@ jobs:
           node-version: 20
       - name: 生成订阅
         run: node scripts/merge.js
+      - name: 修正 updateUrl 为国内可用镜像（jsDelivr 缓存滞后会导致客户端拉回旧版）
+        run: |
+          sed -i 's#"updateUrl": "[^"]*"#"updateUrl": "https://ghfast.top/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5"#' dist/gkd.json5
+          grep -m1 updateUrl dist/gkd.json5
       - name: 提交产物
         run: |
           git config user.name "github-actions[bot]"
