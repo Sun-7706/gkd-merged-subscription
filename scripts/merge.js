@@ -97,110 +97,8 @@ const KEEP_APPS = [
   'com.sdu.didi.psnger', 'com.alibaba.android.rimet', 'com.ss.android.lark',
 ];
 
-// ===== 本地覆写层：上游缺失或失效的重点应用（喜马拉雅 / 扫描全能王） =====
-// 在上述来源合并完成后强制应用，保证每日构建时不被上游版本回退
-const OVERRIDES = [
-  {
-    appId: 'com.ximalaya.ting.android',
-    appName: '喜马拉雅',
-    groups: [
-      {
-        name: '开屏广告',
-        activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'],
-        matchTime: 15000,
-        actionMaximum: 2,
-        resetMatch: 'app',
-        rules: [
-          // 倒计时区域的可点击热区：上游只点不可点击的 xm_ad_host_count_down_text，实际点不动
-          { matches: '[vid="xm_ad_host_count_down_click_lay"][clickable=true][visibleToUser=true]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
-          { matches: '[vid="host_splash_skip_layout"] > [clickable=true][visibleToUser=true][width<500 && height<300][(text^="跳过" || desc^="跳过" || text*="跳 过")][vid!="xm_ad_host_count_down_click_lay_no_click_view"][vid!="xm_ad_host_shake_click_view"]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
-          // 穿山甲 SDK 跳过按钮
-          { matches: '[vid="tt_splash_skip_btn"][visibleToUser=true]' },
-          // 兜底：短文本跳过按钮（含"跳过广告"这类 4 字以上文案）
-          { matches: '[text^="跳过"][text.length<=10][width<400 && height<200][visibleToUser=true]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
-          { matches: '[text="跳过广告"][visibleToUser=true]', activityIds: ['.host.activity.MainActivity', '.host.activity.WelComeActivity'] },
-        ],
-      },
-      {
-        // 冷启动 2~3 秒后才弹出的全屏开屏（外部投放，底部带"转动手机 跳转详情页"），
-        // 跳过按钮文案是"跳过广告"而非"跳过"，所在 activity 不固定，故不做 activityIds 限定
-        name: '开屏广告-延迟兜底',
-        matchTime: 20000,
-        actionMaximum: 2,
-        resetMatch: 'app',
-        actionCd: 300,
-        rules: [
-          '[text="跳过广告"][visibleToUser=true]',
-          '[text^="跳过"][text.length<=10][width<400 && height<200][visibleToUser=true]',
-        ],
-      },
-      {
-        name: '全屏广告-开屏弹窗页',
-        activityIds: ['.host.activity.SplashAdActivity'],
-        matchTime: 10000,
-        actionMaximum: 2,
-        rules: [
-          { matches: '[vid="main_iv_dislike"][visibleToUser=true]' },
-          { matches: '[vid="main_iv_close"][visibleToUser=true]' },
-        ],
-      },
-      {
-        name: '全屏广告-免流提示',
-        activityIds: ['.host.activity.MainActivity'],
-        matchTime: 10000,
-        actionMaximum: 1,
-        rules: ['[vid="host_iv_close"][visibleToUser=true]'],
-      },
-      {
-        name: '全屏广告-弹窗广告',
-        activityIds: ['.host.activity.MainActivity'],
-        matchTime: 8000,
-        actionMaximum: 1,
-        rules: [
-          { matches: '[!(text="定时")] + [vid="main_iv_close"][visibleToUser=true]' },
-          { matches: '@[vid="host_close_firework"] +2 [vid="host_firework_ad_tag"]' },
-        ],
-      },
-    ],
-  },
-  {
-    appId: 'com.intsig.camscanner',
-    appName: '扫描全能王',
-    groups: [
-      {
-        // 开屏广告不是独立启动页，是 MainActivity 里延迟渲染，所以把匹配窗口拉到 20 秒
-        name: '开屏广告-延迟弹出',
-        activityIds: ['com.intsig.camscanner.mainmenu.mainactivity.MainActivity'],
-        matchTime: 20000,
-        actionMaximum: 1,
-        resetMatch: 'app',
-        rules: [
-          { matches: '[id="com.intsig.camscanner:id/tv_skip_ad"][visibleToUser=true]' },
-          { matches: '[vid="tv_skip_ad"][visibleToUser=true]' },
-          { matches: '[text^="跳过"][text.length<=8][width<400 && height<200][visibleToUser=true]', activityIds: ['com.intsig.camscanner.mainmenu.mainactivity.MainActivity'] },
-        ],
-      },
-      {
-        // 穿山甲插屏在主界面随时弹出，尺寸与文本双重约束避免误触
-        name: '开屏广告-插屏兜底',
-        matchTime: 20000,
-        actionMaximum: 2,
-        resetMatch: 'app',
-        rules: ['[text*="跳过"][text.length<=6][width<400 && height<200][visibleToUser=true]'],
-      },
-      {
-        name: '全屏广告-开屏vip提示',
-        activityIds: ['com.intsig.camscanner.guide.guidevideo.GuideVideoActivity'],
-        matchTime: 15000,
-        actionMaximum: 1,
-        rules: [
-          { matches: '[id="com.intsig.camscanner:id/tv_drop_cnl_close_new"]' },
-          { matches: '[vid="tv_drop_cnl_close_new"]' },
-        ],
-      },
-    ],
-  },
-];
+// ===== 本地覆写层单独成文件（scripts/overrides.js），改覆写不会动到合并主逻辑 =====
+const OVERRIDES = require('./overrides');
 
 const strip = (r) => {
   if (r === null || typeof r !== 'object') return JSON.stringify(r);
@@ -214,12 +112,20 @@ const fpRule = (r) => {
   return 'O' + strip(c);
 };
 const actsOf = (r) => typeof r === 'string' ? [] : (Array.isArray(r.activityIds) ? r.activityIds : (r.activityIds ? [r.activityIds] : []));
-// 提取选择器里的属性值（vid/id/text/desc），去掉包名前缀后归一，用于识别"同一个按钮的不同写法"
+// 归一选择器属性用于判重：保留属性名（text 与 desc 是不同判定路径，不能互删），
+// 而 vid 与"包名:id/xxx"指向同一控件，值去包名前缀后视为相同
 const attrsOf = (r) => {
   const m = typeof r === 'string' ? r : (r.matches || r.anyMatches || '');
   const s = Array.isArray(m) ? m.join('') : String(m);
-  const vals = (s.match(/"[^"]*"/g) || []).map(v => v.slice(1, -1).split(':').pop()).filter(Boolean).sort();
-  return vals.join('§');
+  const head = s.trimStart().charAt(0) === '@' ? 'P@' : '';
+  const re = /(text|desc|vid|id)(\*=|^=|!=|=)"([^"]*)"/g;
+  const parts = [];
+  let mm;
+  while ((mm = re.exec(s))) {
+    const attr = (mm[1] === 'vid' || mm[1] === 'id') ? 'nodeId' : mm[1];
+    parts.push(attr + ':' + mm[3].split(':').pop());
+  }
+  return head + parts.sort().join('§');
 };
 const hasProof = (r) => typeof r === 'object' && !!(r.exampleUrls || r.snapshotUrls);
 
@@ -337,7 +243,7 @@ function nextVersion() {
     }
   }
 
-  // ---- 跨组重复规则清理：同一应用内，有效 activityIds + matches 完全相同的规则只保留首条 ----
+  // ---- 跨组重复规则清理：同一应用内，有效 activityIds + 选择器属性完全相同的规则只保留首条 ----
   for (const [, rec] of appMap) {
     const seen = new Set();
     for (const [name, ge] of [...rec.groups]) {
@@ -456,7 +362,7 @@ function nextVersion() {
     '//   4. 规则指纹去重（忽略 key / preKeys / 快照字段），跨源完全重复的规则被合并。',
     '//   5. 全局规则组只保留一套，按来源优先级取首次出现的版本，不叠加过宽的 matches。',
     '//   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。',
-    '//   7. 本地覆写层：喜马拉雅、扫描全能王在上游缺失或失效，合并后强制接管同名组。',
+    '//   7. 本地覆写层单独维护在 scripts/overrides.js：喜马拉雅、扫描全能王强制接管同名组。',
     '//',
     `// 生成时间：${new Date().toISOString()}`,
     `// 规模：${apps.length} 个应用 / ${totalGroups} 个规则组 / ${totalRules} 条规则`,
