@@ -34,13 +34,13 @@
 //   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。
 //   7. 应用内不再出现"开屏广告"字样组名，避免 disableIfAppGroupMatch 关闭全局兜底规则。
 //
-// 生成时间：2026-12-04T16:58:35.640Z
-// 规模：35 个应用 / 842 个规则组 / 1847 条规则
+// 生成时间：2026-12-05T16:47:14.436Z
+// 规模：35 个应用 / 842 个规则组 / 1848 条规则
 // ============================================================
 {
  "id": "20261201",
  "name": "GKD 多源合并订阅（开屏广告优先）",
- "version": 13,
+ "version": 14,
  "author": "Sun-7706",
  "updateUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5",
  "globalGroups": [
@@ -1524,6 +1524,14 @@
      "enable": false
     },
     {
+     "id": "com.feeyo.vz.pro.cdm",
+     "enable": false
+    },
+    {
+     "id": "com.tencent.androidqqmail",
+     "enable": false
+    },
+    {
      "id": "com.bbk.appstore",
      "enable": true
     },
@@ -1577,7 +1585,7 @@
     {
      "key": 1,
      "anyMatches": [
-      "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$=\"TextView\") || (childCount=3 && getChild(2).name$=\"TextView\")] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]",
+      "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$=\"TextView\") || (childCount=3 && getChild(2).name$=\"TextView\")] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
       "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] <n FrameLayout[childCount>2 && childCount<6][text=null][desc=null] >(1,2) TextView[index=parent.childCount.minus(1)][childCount=0][visibleToUser=true][width<150 && width>height.times(2)]"
      ]
     },
@@ -12131,7 +12139,8 @@
         ".main.MainActivity",
         ".profile.ui.UserProfileActivity",
         ".detail.ui.DetailActivity",
-        ".setting.serverpush.ui.PushSettingManagerActivity"
+        ".setting.serverpush.ui.PushSettingManagerActivity",
+        ".search.activity.SearchResultActivity"
        ],
        "actionMaximum": 1,
        "resetMatch": "app"
@@ -13558,16 +13567,21 @@
       },
       {
        "key": 9,
+       "matches": "@ImageView[desc*=\"close\"] <n View < View <2 View < ComposeView < [id=\"android:id/content\"]",
+       "activityIds": ".pages.main.MainFragmentActivity"
+      },
+      {
+       "key": 10,
        "matches": "@LynxFlattenUI[id=null][text=\"\"][clickable=true] - [text=\"去逛商城\"] -4 [text$=\"电商惊喜券\"]",
        "activityIds": "com.dragon.read.pages.main.MainFragmentActivity"
       },
       {
-       "key": 10,
+       "key": 11,
        "matches": "TextView[text=\"广告\"] +2 Button[id=\"com.dragon.read:id/close\"]",
        "activityIds": "com.dragon.read.reader.ui.ReaderActivity"
       },
       {
-       "key": 11,
+       "key": 12,
        "matches": "@ViewGroup[visibleToUser=true] < [childCount=2] - [childCount=1] >6 [vid=\"ttlive_player_render_view\"]",
        "activityIds": ".reader.ui.ReaderActivity",
        "position": {
