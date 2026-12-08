@@ -34,13 +34,13 @@
 //   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。
 //   7. 应用内不再出现"开屏广告"字样组名，避免 disableIfAppGroupMatch 关闭全局兜底规则。
 //
-// 生成时间：2026-12-07T17:00:25.372Z
-// 规模：35 个应用 / 842 个规则组 / 1850 条规则
+// 生成时间：2026-12-08T17:07:00.953Z
+// 规模：35 个应用 / 842 个规则组 / 1849 条规则
 // ============================================================
 {
  "id": "20261201",
  "name": "GKD 多源合并订阅（开屏广告优先）",
- "version": 16,
+ "version": 17,
  "author": "Sun-7706",
  "updateUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5",
  "globalGroups": [
@@ -14801,26 +14801,27 @@
     {
      "key": 2,
      "name": "权限提示-通知权限",
+     "desc": "点击关闭",
      "fastQuery": true,
      "actionMaximum": 1,
      "resetMatch": "app",
      "rules": [
       {
        "key": 0,
-       "matches": "@ImageView[index=parent.childCount.minus(1)][clickable=true][visibleToUser=true] -n [text=\"开启消息通知\"]",
-       "activityIds": [
-        "com.jd.lib.message.messagecenter",
-        ".MainFrameActivity"
-       ]
+       "matches": "[text*=\"通知权限\"] +n [visibleToUser=true] > [text=\"取消\"][clickable=true]",
+       "activityIds": ".MainFrameActivity"
       },
       {
        "key": 1,
-       "matches": "@[desc=\"关闭按钮\"][clickable=true] + [text^=\"打开系统通知\"]",
-       "activityIds": "com.jd.lib.message.messagecenter"
+       "matches": "@ImageView[index=parent.childCount.minus(1)][clickable=true][visibleToUser=true] -n [text=\"开启消息通知\"]",
+       "activityIds": [
+        ".MainFrameActivity",
+        "com.jd.lib.message.messagecenter"
+       ]
       },
       {
        "key": 2,
-       "matches": "@[desc=\"关闭按钮\"] - LinearLayout > [text=\"开启消息通知\"]",
+       "matches": "@[clickable=true] + [text^=\"打开系统通知\"]",
        "activityIds": "com.jd.lib.message.messagecenter"
       }
      ]
@@ -15128,11 +15129,6 @@
      "rules": [
       {
        "key": 0,
-       "matches": "@[clickable=true] + [text^=\"打开系统通知\"]",
-       "activityIds": "com.jd.lib.message.messagecenter"
-      },
-      {
-       "key": 1,
        "matches": "ImageView < @FrameLayout[clickable=true] + TextView[text^=\"打开系统通知\"]"
       }
      ]
