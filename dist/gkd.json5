@@ -34,13 +34,13 @@
 //   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。
 //   7. 应用内不再出现"开屏广告"字样组名，避免 disableIfAppGroupMatch 关闭全局兜底规则。
 //
-// 生成时间：2026-12-14T17:34:26.641Z
-// 规模：35 个应用 / 844 个规则组 / 1852 条规则
+// 生成时间：2026-12-15T17:22:25.599Z
+// 规模：35 个应用 / 845 个规则组 / 1854 条规则
 // ============================================================
 {
  "id": "20261201",
  "name": "GKD 多源合并订阅（开屏广告优先）",
- "version": 23,
+ "version": 24,
  "author": "Sun-7706",
  "updateUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5",
  "globalGroups": [
@@ -10814,11 +10814,16 @@
       },
       {
        "key": 2,
-       "matches": "@TextView[width<130 && height<130] - TextView[childCount=0][id=\"dialog-canvas\"] <<n [vid=\"webview\"]",
+       "matches": "@Button[desc=\"收起收银台\"] -2 [index=0][text*=\"套餐\"] < View < AlertDialog < View <5 View < WebView < WebView < [vid=\"webview\"]",
        "activityIds": "com.bilibili.vip.web.VipWebActivity"
       },
       {
        "key": 3,
+       "matches": "@TextView[width<130 && height<130] - TextView[childCount=0][id=\"dialog-canvas\"] <<n [vid=\"webview\"]",
+       "activityIds": "com.bilibili.vip.web.VipWebActivity"
+      },
+      {
+       "key": 4,
        "matches": "ComposeView > View[childCount=7] > @View[clickable=true][childCount=0] <<n [vid=\"vip_panel\"]",
        "activityIds": [
         "tv.danmaku.bili.MainActivityV2",
@@ -10826,7 +10831,7 @@
        ]
       },
       {
-       "key": 4,
+       "key": 5,
        "matches": "WebView[text=\"会员中心\"] >4 [text=\"大会员服务协议\"] +2 * >2 @TextView[visibleToUser=true][index=parent.childCount.minus(1)] <<n [vid=\"webview\"]",
        "activityIds": [
         "tv.danmaku.bili.MainActivityV2",
@@ -10834,7 +10839,7 @@
        ]
       },
       {
-       "key": 5,
+       "key": 6,
        "matches": "WebView[text=\"大会员\"] >3 View[childCount=4] >3 View[childCount=1] > View[childCount=1] > @Image[visibleToUser=true][childCount=0][text=\"\"] <<n [vid=\"webview\"]",
        "activityIds": "com.bilibili.vip.web.VipWebActivity"
       }
@@ -18221,6 +18226,7 @@
     {
      "key": 4,
      "name": "功能类-多多视频每日自动签到",
+     "desc": "①点击[领取今日现金] ②点击[明日再来领]",
      "fastQuery": true,
      "matchTime": 10000,
      "actionMaximum": 1,
@@ -18236,7 +18242,7 @@
       },
       {
        "key": 1,
-       "matches": "@[clickable=true] >(1,2) [text=\"明日继续来领\"][visibleToUser=true]",
+       "matches": "@[clickable=true] >(1,2) [text=\"明日继续来领\" || text^=\"明日再来领\"][visibleToUser=true]",
        "preKeys": [
         0
        ]
@@ -24789,6 +24795,18 @@
     },
     {
      "key": 20,
+     "name": "评价提示-评论区满意度询问",
+     "desc": "这篇笔记下评论区满意度？-> x掉",
+     "rules": [
+      {
+       "key": 0,
+       "matches": "ImageView[vid=null][text=null][desc=null] < @[clickable=true][width<55 && height<55] - * >2 [childCount=5] - TextView[text$=\"评论区满意吗？\"]",
+       "activityIds": "com.xingin.matrix.notedetail.NoteDetailActivity"
+      }
+     ]
+    },
+    {
+     "key": 21,
      "name": "局部广告-直播间各种卡片",
      "activityIds": "com.xingin.alpha.audience.v2.AlphaAudienceActivityV2",
      "rules": [
@@ -24799,7 +24817,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 22,
      "name": "更新弹窗",
      "quickFind": true,
      "actionMaximum": 1,
@@ -24818,7 +24836,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 23,
      "name": "评价提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -24839,7 +24857,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 24,
      "name": "功能类-分享时自动[复制链接]",
      "desc": "复制到wx抖快小程序解析,可无水印下载",
      "rules": [
@@ -24851,7 +24869,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 25,
      "name": "启动页-跳过",
      "fastQuery": true,
      "matchTime": 10000,
