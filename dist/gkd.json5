@@ -34,13 +34,13 @@
 //   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。
 //   7. 应用内不再出现"开屏广告"字样组名，避免 disableIfAppGroupMatch 关闭全局兜底规则。
 //
-// 生成时间：2026-12-15T17:22:25.599Z
-// 规模：35 个应用 / 845 个规则组 / 1854 条规则
+// 生成时间：2026-12-16T16:34:59.942Z
+// 规模：35 个应用 / 848 个规则组 / 1857 条规则
 // ============================================================
 {
  "id": "20261201",
  "name": "GKD 多源合并订阅（开屏广告优先）",
- "version": 24,
+ "version": 25,
  "author": "Sun-7706",
  "updateUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5",
  "globalGroups": [
@@ -3090,7 +3090,7 @@
      "matches": [
       "[text*=\"内测\" || text*=\"测试版\" || text*=\"新版\" || text*=\"更新\" || text*=\"升级\" || text*=\"体验\" || text*=\"內測\" || text*=\"測試版\" || text*=\"升級\" || text*=\"體驗\" || text*=\"Update\" || text*=\"Upgrade\" || text*=\"Experience\"][text!*=\"自动\" && text!*=\"自動\" && text!*=\"成功\" && text!*=\"失败\" && text!*=\"失敗\" && text!*=\"检查更新\" && text!*=\"检测更新\" && text!*=\"卸载\" && name!$=\"EditText\"][childCount=0][visibleToUser=true]",
       "[text*=\"更新\" || text*=\"下载\" || text*=\"安装\" || text*=\"升级\" || text*=\"查看\" || text*=\"体验\" || text*=\"确定\" || text*=\"确认\" || text*=\"应用市场\"][text.length<6][childCount=0][visibleToUser=true]",
-      "([text*=\"不再提醒\" || text$=\"再说\" || text$=\"拒绝\" || text$=\"再想想\" || text*=\"再看看\" || text^=\"忽略\" || text^=\"暂不\" || text^=\"放弃\" || text^=\"取消\" || text$=\"不要\" || text$=\"再說\" || text$=\"暫不\" || text$=\"拒絕\" || text*=\"稍后\" || text^=\"关闭\" || text$=\"Later\" || text^=\"Ignore\" || text^=\"Not now\" || text^=\"Cancel\"][!(text*=\"取消\"&&text*=\"忽略\")][text.length<6][childCount=0][visibleToUser=true]) || ([vid=\"closeIv\" || vid=\"iv_close\" || vid=\"iv_cancel\" || vid=\"close\" || vid=\"Close\" || vid=\"img_close\" || vid=\"btn_close\" || vid=\"ivCancel\" || vid=\"tvCancel\" || vid=\"cancel\" || vid=\"Cancel\" || vid=\"ivClose\" || vid=\"imgClose\" || vid=\"iv_negative\" || vid=\"update_close_icon\" || vid=\"btn_skip_update\" || vid=\"dialog_close\" || vid=\"im_dismiss\"][childCount=0][visibleToUser=true])"
+      "([text*=\"不再提醒\" || text$=\"再说\" || text$=\"拒绝\" || text$=\"再想想\" || text*=\"再看看\" || text^=\"忽略\" || text^=\"暂不\" || text^=\"放弃\" || text^=\"取消\" || text$=\"不要\" || text$=\"再說\" || text$=\"暫不\" || text$=\"拒絕\" || text*=\"稍后\" || text^=\"关闭\" || text$=\"Later\" || text^=\"Ignore\" || text^=\"Not now\" || text^=\"Cancel\"][!(text*=\"取消\"&&text*=\"忽略\")][text.length<6][childCount=0][visibleToUser=true]) || ([vid=\"closeIv\" || vid=\"iv_close\" || vid=\"iv_cancel\" || vid=\"close\" || vid=\"Close\" || vid=\"img_close\" || vid=\"btn_close\" || vid=\"ivCancel\" || vid=\"tvCancel\" || vid=\"cancel\" || vid=\"Cancel\" || vid=\"ivClose\" || vid=\"imgClose\" || vid=\"iv_negative\" || vid=\"update_close_icon\" || vid=\"btn_skip_update\" || vid=\"dialog_close\" || vid=\"im_dismiss\" || vid=\"update_cancel_tv\"][childCount=0][visibleToUser=true])"
      ],
      "excludeMatches": "([text*=\"全部\"][text*=\"更新\" || text*=\"忽略\"][text.length<7][visibleToUser=true]) || ([text^=\"继续\" || text^=\"仍然\" || text*=\"权限\"][text.length<6][visibleToUser=true]) || ([text*=\"来源\"][visibleToUser=true])"
     }
@@ -21318,6 +21318,30 @@
     },
     {
      "key": 17,
+     "name": "全屏广告-超话头衔收集瓶弹窗",
+     "desc": "点击×掉",
+     "rules": [
+      {
+       "key": 0,
+       "matches": "@[clickable=true][childCount=1][width<120 && height<120] <2 [vid=\"pd_mullottie_content\"]",
+       "activityIds": ".page.ProfileInfoActivity"
+      }
+     ]
+    },
+    {
+     "key": 18,
+     "name": "全屏广告-优质博主推荐弹窗",
+     "desc": "点击×掉",
+     "rules": [
+      {
+       "key": 0,
+       "matches": "@Button[vid=\"recommend_close_activity\"][clickable=true][width<160 && height<160]",
+       "activityIds": ".page.recommend.AccountRecommendActivity"
+      }
+     ]
+    },
+    {
+     "key": 19,
      "name": "兴趣领域推荐",
      "desc": "出现在长久未登录的账户再次登录时",
      "quickFind": true,
@@ -21329,7 +21353,7 @@
      ]
     },
     {
-     "key": 18,
+     "key": 20,
      "name": "博文内容区与评论区中间卡片式广告",
      "desc": "点击右上角x",
      "quickFind": true,
@@ -21358,7 +21382,7 @@
      ]
     },
     {
-     "key": 19,
+     "key": 21,
      "name": "首页顶部话题分享窗口",
      "quickFind": true,
      "activityIds": [
@@ -21373,7 +21397,7 @@
      ]
     },
     {
-     "key": 20,
+     "key": 22,
      "name": "请求开启通知弹窗",
      "enable": false,
      "desc": "自动点击暂不开启",
@@ -21389,7 +21413,7 @@
      ]
     },
     {
-     "key": 21,
+     "key": 23,
      "name": "请求开启通知提示信息",
      "enable": false,
      "desc": "自动点击x按钮",
@@ -21405,7 +21429,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 24,
      "name": "首页顶部签到卡片",
      "enable": false,
      "desc": "自动点击x按钮",
@@ -21421,7 +21445,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 25,
      "name": "悬浮广告",
      "desc": "自动点击x按钮",
      "quickFind": true,
@@ -21443,7 +21467,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 26,
      "name": "请求定位权限弹窗",
      "quickFind": true,
      "enable": false,
@@ -21464,7 +21488,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 27,
      "name": "评论区底部-账号推荐关注悬浮窗",
      "desc": "点击【x】",
      "quickFind": true,
@@ -21476,7 +21500,7 @@
      ]
     },
     {
-     "key": 26,
+     "key": 28,
      "name": "评论区底部-转发推荐悬浮窗",
      "desc": "点击【x】",
      "quickFind": true,
@@ -21488,7 +21512,7 @@
      ]
     },
     {
-     "key": 27,
+     "key": 29,
      "name": "分段广告-评论区信息流广告",
      "quickFind": true,
      "desc": "点击X-点击不感兴趣",
@@ -21502,7 +21526,7 @@
      ]
     },
     {
-     "key": 28,
+     "key": 30,
      "name": "全屏广告-精选博主推荐",
      "desc": "出现在长久未登录的账户再次登录时",
      "fastQuery": true,
@@ -21529,7 +21553,7 @@
      ]
     },
     {
-     "key": 29,
+     "key": 31,
      "name": "局部广告-悬浮窗口",
      "rules": [
       {
@@ -21549,7 +21573,7 @@
      ]
     },
     {
-     "key": 30,
+     "key": 32,
      "name": "评价提示",
      "actionMaximum": 1,
      "resetMatch": "app",
@@ -21562,7 +21586,7 @@
      ]
     },
     {
-     "key": 31,
+     "key": 33,
      "name": "功能类-点赞任务奖励",
      "desc": "点击x",
      "actionMaximum": 1,
@@ -24807,6 +24831,22 @@
     },
     {
      "key": 21,
+     "name": "功能类-自动展开系统折叠评论",
+     "desc": "展开疑似广告、不友好、无意义内容",
+     "actionMaximum": 2,
+     "rules": [
+      {
+       "key": 0,
+       "matches": "@ViewGroup[clickable=true][childCount=3] > ImageView[vid=\"foldIconView\"] + [vid=\"foldTitleTV\"] + [vid=\"foldDescTV\"]",
+       "activityIds": [
+        "com.xingin.matrix.notedetail.NoteDetailActivity",
+        "com.xingin.matrix.detail.activity.DetailFeedActivity"
+       ]
+      }
+     ]
+    },
+    {
+     "key": 22,
      "name": "局部广告-直播间各种卡片",
      "activityIds": "com.xingin.alpha.audience.v2.AlphaAudienceActivityV2",
      "rules": [
@@ -24817,7 +24857,7 @@
      ]
     },
     {
-     "key": 22,
+     "key": 23,
      "name": "更新弹窗",
      "quickFind": true,
      "actionMaximum": 1,
@@ -24836,7 +24876,7 @@
      ]
     },
     {
-     "key": 23,
+     "key": 24,
      "name": "评价提示",
      "fastQuery": true,
      "matchTime": 10000,
@@ -24857,7 +24897,7 @@
      ]
     },
     {
-     "key": 24,
+     "key": 25,
      "name": "功能类-分享时自动[复制链接]",
      "desc": "复制到wx抖快小程序解析,可无水印下载",
      "rules": [
@@ -24869,7 +24909,7 @@
      ]
     },
     {
-     "key": 25,
+     "key": 26,
      "name": "启动页-跳过",
      "fastQuery": true,
      "matchTime": 10000,
