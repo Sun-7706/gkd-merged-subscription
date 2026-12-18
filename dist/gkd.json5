@@ -34,13 +34,13 @@
 //   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。
 //   7. 应用内不再出现"开屏广告"字样组名，避免 disableIfAppGroupMatch 关闭全局兜底规则。
 //
-// 生成时间：2026-12-17T16:38:35.700Z
-// 规模：35 个应用 / 848 个规则组 / 1857 条规则
+// 生成时间：2026-12-18T16:33:20.047Z
+// 规模：35 个应用 / 847 个规则组 / 1860 条规则
 // ============================================================
 {
  "id": "20261201",
  "name": "GKD 多源合并订阅（开屏广告优先）",
- "version": 26,
+ "version": 27,
  "author": "Sun-7706",
  "updateUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5",
  "globalGroups": [
@@ -8367,22 +8367,11 @@
     {
      "key": 0,
      "name": "局部广告",
-     "desc": "关闭各页面局部广告，包括消息、聊天、联系人、好友动态等页面",
-     "enable": false,
+     "desc": "点击关闭",
+     "fastQuery": true,
      "rules": [
       {
        "key": 0,
-       "matches": "[longClickable!=true][vid!=\"chat_item_head_icon\"][desc=null&&text=null] <n *[left=0][vid!=\"root\"][visibleToUser=true] >n TextView[clickable=false][text.length>0][!(text~=\"(?is).*([01]?[0-9]|2[0-3])[:：][0-5][0-9].*\")][text!$=\"G\"&&text!$=\"M\"&&text!$=\"k\"][visibleToUser=true] <<n * > [name$=\"ImageView\"||name$=\"Button\"][desc=\"关闭\"||(desc=null&&text=null)][vid!=\"chat_item_head_icon\"][childCount=0][visibleToUser=true][clickable=true][longClickable!=true][left>0]",
-       "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
-       "excludeMatches": [
-        "[id^=\"com.tencent.mobileqq.qzone\"]",
-        "[text=\"互动标识\"]",
-        "[text=\"群标签\"]",
-        "[text=\"小程序\"]"
-       ]
-      },
-      {
-       "key": 1,
        "matches": "@[desc=\"关闭广告\"][visibleToUser=true] <4 RelativeLayout <2 LinearLayout <2 LinearLayout < FrameLayout <n RecyclerView < FrameLayout - FrameLayout >2 [text=\"详情\"]",
        "activityIds": [
         "com.qzone.reborn.base.QZoneTransparentShellActivity",
@@ -8390,33 +8379,35 @@
        ]
       },
       {
-       "key": 2,
+       "key": 1,
        "matches": "@[desc=\"关闭\"] - [text=\"推荐你试试这些玩法\"]",
        "activityIds": "com.qzone.reborn.feedx.activity.QZoneFriendFeedXActivity"
       },
       {
+       "key": 2,
+       "matches": "@ImageView[desc=\"关闭\"][clickable=true][childCount=0] -2 [text$=\"试用超级会员\"][visibleToUser=true]",
+       "activityIds": ".activity.SplashActivity"
+      },
+      {
        "key": 3,
-       "matches": "@ImageView[childCount=0][clickable=true][visibleToUser=true] -2 [text*=\"发现可能认识的人\"]",
+       "matches": "@ImageView[clickable=true][width<100 && height<100][desc=\"关闭\" || desc=null][index!=0] <<n FrameLayout <(2,3) * <2 [childCount=4] <2 [vid=\"root\"]",
        "activityIds": ".activity.SplashActivity"
       },
       {
        "key": 4,
-       "matches": "FrameLayout[childCount=2] >2 FrameLayout[childCount=2] >3 FrameLayout[childCount=2] > [text=\"跳过\" || text=\"关闭\"][clickable=true]",
-       "activityIds": [
-        "com.tencent.mobileqq.profilecard.activity.FriendProfileCardActivity",
-        "com.tencent.mobileqq.activity.ChatActivity",
-        "com.tencent.mobileqq.activity.SplashActivity"
-       ]
+       "matches": "@[clickable=true] > ImageView[width<62] - [text=\"推广\"]",
+       "activityIds": ".activity.SplashActivity"
       },
       {
        "key": 5,
-       "matches": "@ImageView[clickable=true][width<87] <2 [visibleToUser=true] - [childCount=3] >2 [text=\"广告\"]",
-       "activityIds": "com.qzone.reborn.base.QZoneShellActivity"
+       "matches": "ImageView[clickable=true][width<87 && height<87] - [text^=\"立即\" || text^=\"马上\" || text*=\"查看\"][text.length<6]",
+       "activityIds": ".activity.QPublicFragmentActivity"
       },
       {
        "key": 6,
-       "matches": "@ImageView[clickable=true][width<100 && height<100][desc=\"关闭\" || desc=null][index!=0] <<n FrameLayout <(2,3) * <2 [childCount=4] <2 [vid=\"root\"]",
-       "activityIds": ".activity.SplashActivity"
+       "matches": "ImageView[width<62] < [visibleToUser=true][desc=\"关闭广告\"]",
+       "activityIds": ".activity.QPublicFragmentActivity",
+       "actionDelay": 500
       },
       {
        "key": 7,
@@ -8427,6 +8418,36 @@
        "key": 8,
        "matches": "@ImageView[width<100 && height<100][clickable=true] - TextView[text!=null] <n * + * >3 ImageView[desc=\"快捷入口\"]",
        "activityIds": "com.tencent.mobileqq.activity.SplashActivity"
+      },
+      {
+       "key": 9,
+       "matches": "[longClickable!=true][vid!=\"chat_item_head_icon\"][desc=null&&text=null] <n *[left=0][vid!=\"root\"][visibleToUser=true] >n TextView[clickable=false][text.length>0][!(text~=\"(?is).*([01]?[0-9]|2[0-3])[:：][0-5][0-9].*\")][text!$=\"G\"&&text!$=\"M\"&&text!$=\"k\"][visibleToUser=true] <<n * > [name$=\"ImageView\"||name$=\"Button\"][desc=\"关闭\"||(desc=null&&text=null)][vid!=\"chat_item_head_icon\"][childCount=0][visibleToUser=true][clickable=true][longClickable!=true][left>0]",
+       "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
+       "excludeMatches": [
+        "[id^=\"com.tencent.mobileqq.qzone\"]",
+        "[text=\"互动标识\"]",
+        "[text=\"群标签\"]",
+        "[text=\"小程序\"]"
+       ]
+      },
+      {
+       "key": 10,
+       "matches": "@ImageView[childCount=0][clickable=true][visibleToUser=true] -2 [text*=\"发现可能认识的人\"]",
+       "activityIds": ".activity.SplashActivity"
+      },
+      {
+       "key": 11,
+       "matches": "FrameLayout[childCount=2] >2 FrameLayout[childCount=2] >3 FrameLayout[childCount=2] > [text=\"跳过\" || text=\"关闭\"][clickable=true]",
+       "activityIds": [
+        "com.tencent.mobileqq.profilecard.activity.FriendProfileCardActivity",
+        "com.tencent.mobileqq.activity.ChatActivity",
+        "com.tencent.mobileqq.activity.SplashActivity"
+       ]
+      },
+      {
+       "key": 12,
+       "matches": "@ImageView[clickable=true][width<87] <2 [visibleToUser=true] - [childCount=3] >2 [text=\"广告\"]",
+       "activityIds": "com.qzone.reborn.base.QZoneShellActivity"
       }
      ]
     },
@@ -9780,23 +9801,6 @@
     },
     {
      "key": 57,
-     "name": "限时-应用提示-更新提示",
-     "enable": false,
-     "fastQuery": true,
-     "matchTime": 20000,
-     "actionMaximum": 1,
-     "resetMatch": "app",
-     "actionMaximumKey": 0,
-     "rules": [
-      {
-       "key": 0,
-       "matches": "@[desc=\"关闭\"] <2 * >2 Button[text^=\"立即\"][text.length=4]",
-       "activityIds": ".activity.SplashActivity"
-      }
-     ]
-    },
-    {
-     "key": 58,
      "name": "启动页-跳过",
      "fastQuery": true,
      "matchTime": 10000,
@@ -9821,7 +9825,7 @@
      ]
     },
     {
-     "key": 59,
+     "key": 58,
      "name": "启动页-跳过-QQ小程序启动页-跳过",
      "desc": "点击右下角跳过",
      "fastQuery": true,
@@ -14657,7 +14661,7 @@
     {
      "key": 0,
      "name": "功能类-[上滑]继续看短剧",
-     "desc": "出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集]时,每5秒[上滑]1次",
+     "desc": "出现 广告/直播间 时上滑跳过, ①读秒结束后[上滑] ②未显示[选集/合集]时,每5秒[上滑]1次",
      "fastQuery": true,
      "activityIds": [
       "com.dragon.read.component.shortvideo.impl.ShortSeriesActivity",
@@ -14671,7 +14675,7 @@
       },
       {
        "key": 1,
-       "matches": "[text=\"选集\"][visibleToUser=false]",
+       "matches": "[text=\"选集\" || text^=\"合集\"][visibleToUser=false]",
        "excludeMatches": [
         "[text=\"选集\" || text*=\"剧评\"][visibleToUser=true]",
         "[text*=\"剧备字\" || text=\"全屏观看\"][height>0]",
