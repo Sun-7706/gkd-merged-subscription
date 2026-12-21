@@ -34,13 +34,13 @@
 //   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。
 //   7. 应用内不再出现"开屏广告"字样组名，避免 disableIfAppGroupMatch 关闭全局兜底规则。
 //
-// 生成时间：2026-12-20T16:51:30.034Z
-// 规模：35 个应用 / 847 个规则组 / 1860 条规则
+// 生成时间：2026-12-21T16:43:45.172Z
+// 规模：35 个应用 / 847 个规则组 / 1861 条规则
 // ============================================================
 {
  "id": "20261201",
  "name": "GKD 多源合并订阅（开屏广告优先）",
- "version": 29,
+ "version": 30,
  "author": "Sun-7706",
  "updateUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5",
  "globalGroups": [
@@ -8400,27 +8400,36 @@
       },
       {
        "key": 5,
-       "matches": "ImageView[clickable=true][width<87 && height<87] - [text^=\"立即\" || text^=\"马上\" || text*=\"查看\"][text.length<6]",
+       "matches": "@ImageView[clickable=true][width<87 && height<87] - [text^=\"立即\" || text^=\"马上\" || text*=\"查看\"][text.length<6]",
        "activityIds": ".activity.QPublicFragmentActivity"
       },
       {
        "key": 6,
+       "matches": "@[desc*=\"广告\"] <3 ViewGroup + [visibleToUser=true] > [text=\"今日\"] -n [text=\"总量\"]",
+       "activityIds": "com.qzone.reborn.feedpro.activity.QzoneFriendFeedProActivity",
+       "position": {
+        "left": "width * 0.9",
+        "top": "height * 0.5"
+       }
+      },
+      {
+       "key": 7,
        "matches": "ImageView[width<62] < [visibleToUser=true][desc=\"关闭广告\"]",
        "activityIds": ".activity.QPublicFragmentActivity",
        "actionDelay": 500
       },
       {
-       "key": 7,
+       "key": 8,
        "matches": "@ImageView[desc=\"关闭\"][clickable=true] <n RelativeLayout - RelativeLayout >3 ImageView[desc=\"快捷入口\"]",
        "activityIds": "com.tencent.mobileqq.activity.SplashActivity"
       },
       {
-       "key": 8,
+       "key": 9,
        "matches": "@ImageView[width<100 && height<100][clickable=true] - TextView[text!=null] <n * + * >3 ImageView[desc=\"快捷入口\"]",
        "activityIds": "com.tencent.mobileqq.activity.SplashActivity"
       },
       {
-       "key": 9,
+       "key": 10,
        "matches": "[longClickable!=true][vid!=\"chat_item_head_icon\"][desc=null&&text=null] <n *[left=0][vid!=\"root\"][visibleToUser=true] >n TextView[clickable=false][text.length>0][!(text~=\"(?is).*([01]?[0-9]|2[0-3])[:：][0-5][0-9].*\")][text!$=\"G\"&&text!$=\"M\"&&text!$=\"k\"][visibleToUser=true] <<n * > [name$=\"ImageView\"||name$=\"Button\"][desc=\"关闭\"||(desc=null&&text=null)][vid!=\"chat_item_head_icon\"][childCount=0][visibleToUser=true][clickable=true][longClickable!=true][left>0]",
        "activityIds": "com.tencent.mobileqq.activity.SplashActivity",
        "excludeMatches": [
@@ -8431,12 +8440,12 @@
        ]
       },
       {
-       "key": 10,
+       "key": 11,
        "matches": "@ImageView[childCount=0][clickable=true][visibleToUser=true] -2 [text*=\"发现可能认识的人\"]",
        "activityIds": ".activity.SplashActivity"
       },
       {
-       "key": 11,
+       "key": 12,
        "matches": "FrameLayout[childCount=2] >2 FrameLayout[childCount=2] >3 FrameLayout[childCount=2] > [text=\"跳过\" || text=\"关闭\"][clickable=true]",
        "activityIds": [
         "com.tencent.mobileqq.profilecard.activity.FriendProfileCardActivity",
@@ -8445,7 +8454,7 @@
        ]
       },
       {
-       "key": 12,
+       "key": 13,
        "matches": "@ImageView[clickable=true][width<87] <2 [visibleToUser=true] - [childCount=3] >2 [text=\"广告\"]",
        "activityIds": "com.qzone.reborn.base.QZoneShellActivity"
       }
