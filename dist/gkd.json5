@@ -34,13 +34,13 @@
 //   6. 只收录常用应用（白名单 37 个），其余应用不展开规则，由全局组兜底，以降低体积和误触。
 //   7. 应用内不再出现"开屏广告"字样组名，避免 disableIfAppGroupMatch 关闭全局兜底规则。
 //
-// 生成时间：2026-12-24T16:43:51.824Z
-// 规模：35 个应用 / 847 个规则组 / 1861 条规则
+// 生成时间：2026-12-25T16:39:46.992Z
+// 规模：35 个应用 / 847 个规则组 / 1862 条规则
 // ============================================================
 {
  "id": "20261201",
  "name": "GKD 多源合并订阅（开屏广告优先）",
- "version": 33,
+ "version": 34,
  "author": "Sun-7706",
  "updateUrl": "https://gh-proxy.com/https://raw.githubusercontent.com/Sun-7706/gkd-merged-subscription/main/dist/gkd.json5",
  "globalGroups": [
@@ -10925,7 +10925,7 @@
       },
       {
        "key": 2,
-       "matches": "@[clickable=true] > [text*=\"不感兴趣\" || text=\"相似内容过多\" || text*=\"不想看\" || text$=\"质量差\" || text=\"减少直播推荐\" || text=\"和当前视频无关\"]",
+       "matches": "@[clickable=true] > [text*=\"不感兴趣\" || text=\"相似内容过多\" || text*=\"不想看\" || text$=\"质量差\" || text=\"减少直播推荐\" || text=\"和当前视频无关\" || text=\"不喜欢此商品\"]",
        "preKeys": [
         0,
         1
@@ -10933,16 +10933,25 @@
       },
       {
        "key": 3,
+       "matches": "@[clickable=true] > [visibleToUser=true][text*=\"不感兴趣\" || text=\"相似内容过多\" || text*=\"不想看\" || text$=\"质量差\" || text=\"减少直播推荐\" || text=\"和当前视频无关\"]",
+       "preKeys": [
+        0,
+        1
+       ]
+      },
+      {
+       "key": 4,
        "anyMatches": [
         "[vid=\"close_dislike\"][visibleToUser=true]",
         "@[text=\"关闭\"][clickable=true] -n * <<(2,4) [name$=\"ComposeView\" || name$=\"FrameLayout\"] <n [vid=\"recycler\"]"
        ],
        "preKeys": [
-        2
+        2,
+        3
        ]
       },
       {
-       "key": 4,
+       "key": 5,
        "anyMatches": [
         "@[vid=\"more\" || vid=\"more_layout\" || id=\"tv.danmaku.bili.adbiz:id/more\" || id=\"tv.danmaku.bili.adbiz:id/more_layout\"] <<n [vid=\"ad_tint_frame\" || id=\"tv.danmaku.bili.adbiz:id/ad_tint_frame\" || id=\"tv.danmaku.bili.adbiz:id/ad_tint_frame\"][visibleToUser=true]",
         "@[vid=\"more\"] -(3,5) [vid=\"live_lottie_layout\"][visibleToUser=true]",
@@ -10950,28 +10959,28 @@
        ]
       },
       {
-       "key": 5,
-       "matches": "@[clickable=true] > [text*=\"不感兴趣\" || text=\"相似内容过多\" || text=\"我不想看\"]",
-       "preKeys": [
-        4
-       ]
-      },
-      {
        "key": 6,
-       "matches": "[vid=\"close_dislike\"][visibleToUser=true]",
+       "matches": "@[clickable=true] > [text*=\"不感兴趣\" || text=\"相似内容过多\" || text=\"我不想看\"]",
        "preKeys": [
         5
        ]
       },
       {
        "key": 7,
-       "matches": "@[vid=\"more\"] -(3,5) [vid=\"ad_desc\" || vid=\"live_lottie_layout\"][visibleToUser=true]"
+       "matches": "[vid=\"close_dislike\"][visibleToUser=true]",
+       "preKeys": [
+        6
+       ]
       },
       {
        "key": 8,
+       "matches": "@[vid=\"more\"] -(3,5) [vid=\"ad_desc\" || vid=\"live_lottie_layout\"][visibleToUser=true]"
+      },
+      {
+       "key": 9,
        "matches": "@[clickable=true] > [text=\"不感兴趣\" || text=\"相似内容过多\"]",
        "preKeys": [
-        7
+        8
        ]
       }
      ]
